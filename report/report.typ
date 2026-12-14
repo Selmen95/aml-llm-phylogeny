@@ -28,7 +28,7 @@
   *Selmen Friakh* \
   Advanced Machine Learning — MSc DSBA, CentraleSupélec, 2026–2027 — December 2026 \
   #v(0.2em)
-  #text(size: 9.5pt)[Code and data pipeline: #highlight(fill: yellow)[*TODO before submission:* replace with the public GitHub link of the code (`python report/build_report.py --code-url https://github.com/<user>/aml-llm-phylogeny`)]]
+  #text(size: 9.5pt)[Code and data pipeline: #link("https://github.com/Selmen95/aml-llm-phylogeny")[#raw("https://github.com/Selmen95/aml-llm-phylogeny")]]
 ]
 
 #v(0.4em)

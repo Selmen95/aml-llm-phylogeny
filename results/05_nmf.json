@@ -1,0 +1,637 @@
+{
+  "approach1_text_level": {
+    "NMI_dominant_vs_domain": 0.29273622068016075,
+    "NMI_dominant_vs_source": 0.05177663765622355,
+    "NMI_dominant_vs_lineage": 0.05296405824883883,
+    "top_words": [
+      [
+        "i",
+        "'",
+        "my",
+        "m",
+        "t",
+        "me",
+        "it",
+        "don"
+      ],
+      [
+        "-",
+        "we",
+        "of",
+        ".",
+        "the",
+        ",",
+        "(",
+        ")"
+      ],
+      [
+        "the",
+        ",",
+        "of",
+        ".",
+        "a",
+        "in",
+        "and",
+        "to"
+      ],
+      [
+        "!",
+        "food",
+        "great",
+        "was",
+        "place",
+        "we",
+        "very",
+        "."
+      ],
+      [
+        "they",
+        ")",
+        "their",
+        "there",
+        "(",
+        "them",
+        "or",
+        "because"
+      ],
+      [
+        "you",
+        "your",
+        "if",
+        "can",
+        "to",
+        ".",
+        "'",
+        ","
+      ],
+      [
+        "she",
+        "her",
+        "was",
+        ".",
+        "had",
+        "to",
+        "the",
+        "and"
+      ],
+      [
+        "[",
+        "]",
+        ")",
+        "(",
+        "1",
+        "substeps",
+        "2",
+        ":"
+      ],
+      [
+        "he",
+        "his",
+        "him",
+        "was",
+        "had",
+        ".",
+        "the",
+        "to"
+      ],
+      [
+        "\"",
+        "said",
+        "we",
+        "?",
+        ":",
+        "'",
+        "says",
+        "s"
+      ]
+    ]
+  },
+  "vocab_size_general": 1430,
+  "order_selection": [
+    {
+      "k": 2,
+      "cophenetic": 0.9982562905389712,
+      "recon_err": 0.08037218341957482,
+      "component_stability": 0.9999999999961418
+    },
+    {
+      "k": 3,
+      "cophenetic": 0.9860375163848624,
+      "recon_err": 0.07272576221500941,
+      "component_stability": 0.9990312343792108
+    },
+    {
+      "k": 4,
+      "cophenetic": 0.990792892799399,
+      "recon_err": 0.0651648266079735,
+      "component_stability": 0.9999999999084955
+    },
+    {
+      "k": 5,
+      "cophenetic": 0.9926996284092782,
+      "recon_err": 0.05830827481103819,
+      "component_stability": 0.9999999999389523
+    },
+    {
+      "k": 6,
+      "cophenetic": 0.9972457094177626,
+      "recon_err": 0.05270477725532569,
+      "component_stability": 0.9999999992331517
+    },
+    {
+      "k": 7,
+      "cophenetic": 0.9883906701895905,
+      "recon_err": 0.047374156810394426,
+      "component_stability": 0.9940010183003255
+    },
+    {
+      "k": 8,
+      "cophenetic": 0.9804585927022631,
+      "recon_err": 0.041841271043395994,
+      "component_stability": 0.9990855526773488
+    },
+    {
+      "k": 9,
+      "cophenetic": 0.9941920395945483,
+      "recon_err": 0.03763607028427585,
+      "component_stability": 0.9933667168217715
+    },
+    {
+      "k": 10,
+      "cophenetic": 0.9945399932391845,
+      "recon_err": 0.03335750385081652,
+      "component_stability": 0.9987922743324518
+    }
+  ],
+  "k_best": 6,
+  "top_words": [
+    [
+      "members",
+      "was",
+      "the",
+      "credit",
+      ",",
+      "five",
+      "and",
+      ".",
+      "i",
+      "room",
+      "is",
+      "of"
+    ],
+    [
+      ";",
+      "!",
+      ")",
+      "(",
+      "before",
+      "when",
+      "though",
+      "]",
+      "[",
+      "those",
+      "because",
+      "upon"
+    ],
+    [
+      ":",
+      "m",
+      "myself",
+      "york",
+      "write",
+      "i",
+      "page",
+      "'",
+      "has",
+      "pictures",
+      "ll",
+      "city"
+    ],
+    [
+      "leave",
+      "lines",
+      "physical",
+      "probably",
+      "history",
+      "country",
+      "politics",
+      "two",
+      "read",
+      "asked",
+      "ve",
+      "lot"
+    ],
+    [
+      "additionally",
+      "helpful",
+      "important",
+      "assistant",
+      "assist",
+      "overall",
+      "ensure",
+      "suggest",
+      "experience",
+      "hear",
+      "and",
+      "assistance"
+    ],
+    [
+      "e",
+      "machine",
+      "y",
+      "house",
+      "national",
+      "working",
+      "blood",
+      "b",
+      "system",
+      "image",
+      "c",
+      "her"
+    ]
+  ],
+  "loadings": {
+    "llama-7B": [
+      0.604,
+      0.112,
+      0.104,
+      0.042,
+      0.0,
+      0.139
+    ],
+    "llama-13B": [
+      0.586,
+      0.119,
+      0.093,
+      0.068,
+      0.025,
+      0.11
+    ],
+    "llama-30B": [
+      0.565,
+      0.105,
+      0.08,
+      0.08,
+      0.041,
+      0.127
+    ],
+    "llama-65B": [
+      0.559,
+      0.102,
+      0.106,
+      0.071,
+      0.049,
+      0.112
+    ],
+    "opt-125m": [
+      0.25,
+      0.439,
+      0.054,
+      0.073,
+      0.108,
+      0.077
+    ],
+    "opt-350m": [
+      0.124,
+      0.5,
+      0.072,
+      0.047,
+      0.126,
+      0.13
+    ],
+    "opt-1.3b": [
+      0.197,
+      0.513,
+      0.027,
+      0.052,
+      0.14,
+      0.071
+    ],
+    "opt-2.7b": [
+      0.121,
+      0.646,
+      0.025,
+      0.039,
+      0.087,
+      0.082
+    ],
+    "opt-6.7b": [
+      0.232,
+      0.562,
+      0.035,
+      0.023,
+      0.105,
+      0.043
+    ],
+    "opt-13b": [
+      0.0,
+      0.827,
+      0.0,
+      0.04,
+      0.103,
+      0.031
+    ],
+    "opt-30b": [
+      0.091,
+      0.736,
+      0.011,
+      0.023,
+      0.071,
+      0.067
+    ],
+    "opt-iml-max-1.3b": [
+      0.206,
+      0.511,
+      0.039,
+      0.049,
+      0.119,
+      0.076
+    ],
+    "opt-iml-30b": [
+      0.126,
+      0.6,
+      0.013,
+      0.053,
+      0.153,
+      0.055
+    ],
+    "flan-t5-small": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "flan-t5-base": [
+      0.053,
+      0.0,
+      0.189,
+      0.325,
+      0.106,
+      0.327
+    ],
+    "flan-t5-large": [
+      0.927,
+      0.0,
+      0.027,
+      0.0,
+      0.046,
+      0.0
+    ],
+    "flan-t5-xl": [
+      0.0,
+      0.034,
+      0.0,
+      0.0,
+      0.0,
+      0.966
+    ],
+    "flan-t5-xxl": [
+      0.492,
+      0.124,
+      0.002,
+      0.138,
+      0.158,
+      0.085
+    ],
+    "t0-3b": [
+      0.113,
+      0.016,
+      0.756,
+      0.015,
+      0.0,
+      0.101
+    ],
+    "t0-11b": [
+      0.0,
+      0.018,
+      0.814,
+      0.0,
+      0.168,
+      0.0
+    ],
+    "bloom-7b": [
+      0.104,
+      0.622,
+      0.083,
+      0.019,
+      0.122,
+      0.049
+    ],
+    "glm-130b": [
+      0.577,
+      0.113,
+      0.101,
+      0.063,
+      0.0,
+      0.145
+    ],
+    "gpt-j-6b": [
+      0.152,
+      0.663,
+      0.018,
+      0.031,
+      0.085,
+      0.05
+    ],
+    "gpt-neox-20b": [
+      0.0,
+      0.929,
+      0.041,
+      0.03,
+      0.0,
+      0.0
+    ],
+    "text-davinci-002": [
+      0.446,
+      0.2,
+      0.054,
+      0.034,
+      0.164,
+      0.102
+    ],
+    "text-davinci-003": [
+      0.225,
+      0.052,
+      0.0,
+      0.0,
+      0.657,
+      0.066
+    ],
+    "gpt-3.5-turbo": [
+      0.0,
+      0.0,
+      0.083,
+      0.018,
+      0.899,
+      0.0
+    ],
+    "human": [
+      0.408,
+      0.205,
+      0.021,
+      0.048,
+      0.225,
+      0.093
+    ]
+  },
+  "tree_from_loadings_coph_vs_truth": 0.49395832067135664,
+  "tree_from_loadings_perm_p": 0.0004997501249375312,
+  "signature_words": {
+    "LLaMA": {
+      "over": [
+        "posted",
+        "excited",
+        "friendly",
+        "fact",
+        "heart",
+        "feeling",
+        "m",
+        "love",
+        "windows",
+        "learn"
+      ],
+      "under": [
+        "available",
+        ";",
+        "everyone",
+        "night",
+        "without",
+        "less"
+      ]
+    },
+    "OPT": {
+      "over": [
+        "behind",
+        "toward",
+        "happened",
+        "thanks",
+        "else",
+        "according",
+        ";",
+        "something",
+        "earlier",
+        "ones"
+      ],
+      "under": [
+        "decided",
+        "paper",
+        "store",
+        "job",
+        "article",
+        "a"
+      ]
+    },
+    "T5": {
+      "over": [
+        "york",
+        "computer",
+        "history",
+        "funny",
+        "america",
+        "read",
+        "windows",
+        "lines",
+        "contract",
+        "machine"
+      ],
+      "under": [
+        "these",
+        "those",
+        "both",
+        "come",
+        "due",
+        "him"
+      ]
+    },
+    "BLOOM": {
+      "over": [
+        "2017",
+        "ready",
+        "america",
+        "25",
+        "associated",
+        "happened",
+        "behind",
+        "interested",
+        "whether",
+        "something"
+      ],
+      "under": [
+        "a",
+        "the",
+        "lot",
+        "area",
+        "free",
+        "and"
+      ]
+    },
+    "GLM": {
+      "over": [
+        "touch",
+        "25",
+        "super",
+        "22",
+        "medical",
+        "2016",
+        "fact",
+        "site",
+        "100",
+        "story"
+      ],
+      "under": [
+        "without",
+        "each",
+        "where",
+        "someone",
+        "free",
+        "such"
+      ]
+    },
+    "GPT-J/NeoX": {
+      "over": [
+        "behind",
+        "toward",
+        "author",
+        "questions",
+        "2017",
+        "happened",
+        ";",
+        "happens",
+        "else",
+        "ones"
+      ],
+      "under": [
+        "the",
+        "a",
+        "decided",
+        "learning",
+        ",",
+        "lot"
+      ]
+    },
+    "GPT-3.x": {
+      "over": [
+        "helpful",
+        "additionally",
+        "assist",
+        "questions",
+        "seek",
+        "activities",
+        "experiences",
+        "assistant",
+        "unique",
+        "overall"
+      ],
+      "under": [
+        "year",
+        "got",
+        ";",
+        "thing",
+        "big",
+        "didn"
+      ]
+    }
+  }
+}

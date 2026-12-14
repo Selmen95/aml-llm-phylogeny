@@ -1,0 +1,579 @@
+{
+  "curves": [
+    {
+      "perturbation": "deletion",
+      "level": 0.0,
+      "features": "char_tfidf",
+      "acc_source": 0.22866666666666666,
+      "acc_lineage": 0.5093333333333333,
+      "auc_human_vs_machine": 0.8209670393494992
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.0,
+      "features": "semantic",
+      "acc_source": 0.15466666666666667,
+      "acc_lineage": 0.42333333333333334,
+      "auc_human_vs_machine": 0.7795950963513038
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.1,
+      "features": "char_tfidf",
+      "acc_source": 0.228,
+      "acc_lineage": 0.498,
+      "auc_human_vs_machine": 0.8116430542014976
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.1,
+      "features": "semantic",
+      "acc_source": 0.15666666666666668,
+      "acc_lineage": 0.4186666666666667,
+      "auc_human_vs_machine": 0.755802858387438
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.2,
+      "features": "char_tfidf",
+      "acc_source": 0.22666666666666666,
+      "acc_lineage": 0.492,
+      "auc_human_vs_machine": 0.7821620444315376
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.2,
+      "features": "semantic",
+      "acc_source": 0.15933333333333333,
+      "acc_lineage": 0.412,
+      "auc_human_vs_machine": 0.758146819058682
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.3,
+      "features": "char_tfidf",
+      "acc_source": 0.21133333333333335,
+      "acc_lineage": 0.4766666666666667,
+      "auc_human_vs_machine": 0.7852683108963057
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.3,
+      "features": "semantic",
+      "acc_source": 0.14466666666666667,
+      "acc_lineage": 0.398,
+      "auc_human_vs_machine": 0.7235007986060693
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.4,
+      "features": "char_tfidf",
+      "acc_source": 0.194,
+      "acc_lineage": 0.464,
+      "auc_human_vs_machine": 0.7807722624406231
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.4,
+      "features": "semantic",
+      "acc_source": 0.138,
+      "acc_lineage": 0.36666666666666664,
+      "auc_human_vs_machine": 0.7428592171586219
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.5,
+      "features": "char_tfidf",
+      "acc_source": 0.168,
+      "acc_lineage": 0.41933333333333334,
+      "auc_human_vs_machine": 0.7268248667261299
+    },
+    {
+      "perturbation": "deletion",
+      "level": 0.5,
+      "features": "semantic",
+      "acc_source": 0.11733333333333333,
+      "acc_lineage": 0.31866666666666665,
+      "auc_human_vs_machine": 0.6893163102325292
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.0,
+      "features": "char_tfidf",
+      "acc_source": 0.22866666666666666,
+      "acc_lineage": 0.5093333333333333,
+      "auc_human_vs_machine": 0.8209670393494992
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.0,
+      "features": "semantic",
+      "acc_source": 0.15466666666666667,
+      "acc_lineage": 0.42333333333333334,
+      "auc_human_vs_machine": 0.7795950963513038
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.1,
+      "features": "char_tfidf",
+      "acc_source": 0.22866666666666666,
+      "acc_lineage": 0.5093333333333333,
+      "auc_human_vs_machine": 0.8209670393494992
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.1,
+      "features": "semantic",
+      "acc_source": 0.16066666666666668,
+      "acc_lineage": 0.426,
+      "auc_human_vs_machine": 0.7832043809247236
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.2,
+      "features": "char_tfidf",
+      "acc_source": 0.22866666666666666,
+      "acc_lineage": 0.5093333333333333,
+      "auc_human_vs_machine": 0.8209670393494992
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.2,
+      "features": "semantic",
+      "acc_source": 0.15866666666666668,
+      "acc_lineage": 0.44066666666666665,
+      "auc_human_vs_machine": 0.7790868924889544
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.3,
+      "features": "char_tfidf",
+      "acc_source": 0.22866666666666666,
+      "acc_lineage": 0.5093333333333333,
+      "auc_human_vs_machine": 0.8209670393494992
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.3,
+      "features": "semantic",
+      "acc_source": 0.17466666666666666,
+      "acc_lineage": 0.43,
+      "auc_human_vs_machine": 0.7746478873239437
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.4,
+      "features": "char_tfidf",
+      "acc_source": 0.22866666666666666,
+      "acc_lineage": 0.5093333333333333,
+      "auc_human_vs_machine": 0.8209670393494992
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.4,
+      "features": "semantic",
+      "acc_source": 0.16733333333333333,
+      "acc_lineage": 0.422,
+      "auc_human_vs_machine": 0.7689798585326391
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.5,
+      "features": "char_tfidf",
+      "acc_source": 0.22866666666666666,
+      "acc_lineage": 0.5093333333333333,
+      "auc_human_vs_machine": 0.8209670393494992
+    },
+    {
+      "perturbation": "swap",
+      "level": 0.5,
+      "features": "semantic",
+      "acc_source": 0.162,
+      "acc_lineage": 0.42733333333333334,
+      "auc_human_vs_machine": 0.7645875251509054
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.0,
+      "features": "char_tfidf",
+      "acc_source": 0.22866666666666666,
+      "acc_lineage": 0.5093333333333333,
+      "auc_human_vs_machine": 0.8209670393494992
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.0,
+      "features": "semantic",
+      "acc_source": 0.15466666666666667,
+      "acc_lineage": 0.42333333333333334,
+      "auc_human_vs_machine": 0.7795950963513038
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.1,
+      "features": "char_tfidf",
+      "acc_source": 0.22933333333333333,
+      "acc_lineage": 0.5033333333333333,
+      "auc_human_vs_machine": 0.814858221493912
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.1,
+      "features": "semantic",
+      "acc_source": 0.13533333333333333,
+      "acc_lineage": 0.348,
+      "auc_human_vs_machine": 0.7387365429691551
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.2,
+      "features": "char_tfidf",
+      "acc_source": 0.23133333333333334,
+      "acc_lineage": 0.5033333333333333,
+      "auc_human_vs_machine": 0.8042429836752474
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.2,
+      "features": "semantic",
+      "acc_source": 0.114,
+      "acc_lineage": 0.27466666666666667,
+      "auc_human_vs_machine": 0.6879368997490095
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.3,
+      "features": "char_tfidf",
+      "acc_source": 0.23333333333333334,
+      "acc_lineage": 0.484,
+      "auc_human_vs_machine": 0.8001203094857807
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.3,
+      "features": "semantic",
+      "acc_source": 0.08666666666666667,
+      "acc_lineage": 0.22733333333333333,
+      "auc_human_vs_machine": 0.6766786284718621
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.4,
+      "features": "char_tfidf",
+      "acc_source": 0.21533333333333332,
+      "acc_lineage": 0.44466666666666665,
+      "auc_human_vs_machine": 0.7817264411209526
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.4,
+      "features": "semantic",
+      "acc_source": 0.07,
+      "acc_lineage": 0.19866666666666666,
+      "auc_human_vs_machine": 0.6709379991287934
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.5,
+      "features": "char_tfidf",
+      "acc_source": 0.222,
+      "acc_lineage": 0.43333333333333335,
+      "auc_human_vs_machine": 0.7857817005123525
+    },
+    {
+      "perturbation": "typo",
+      "level": 0.5,
+      "features": "semantic",
+      "acc_source": 0.056,
+      "acc_lineage": 0.17533333333333334,
+      "auc_human_vs_machine": 0.6114496255885831
+    },
+    {
+      "perturbation": "truncation",
+      "level": 100.0,
+      "features": "char_tfidf",
+      "acc_source": 0.22866666666666666,
+      "acc_lineage": 0.5093333333333333,
+      "auc_human_vs_machine": 0.8209670393494992
+    },
+    {
+      "perturbation": "truncation",
+      "level": 100.0,
+      "features": "semantic",
+      "acc_source": 0.15466666666666667,
+      "acc_lineage": 0.42333333333333334,
+      "auc_human_vs_machine": 0.7795950963513038
+    },
+    {
+      "perturbation": "truncation",
+      "level": 60.0,
+      "features": "char_tfidf",
+      "acc_source": 0.204,
+      "acc_lineage": 0.4826666666666667,
+      "auc_human_vs_machine": 0.7845371196249662
+    },
+    {
+      "perturbation": "truncation",
+      "level": 60.0,
+      "features": "semantic",
+      "acc_source": 0.14933333333333335,
+      "acc_lineage": 0.402,
+      "auc_human_vs_machine": 0.7531166379721629
+    },
+    {
+      "perturbation": "truncation",
+      "level": 40.0,
+      "features": "char_tfidf",
+      "acc_source": 0.17133333333333334,
+      "acc_lineage": 0.43,
+      "auc_human_vs_machine": 0.7591580410296832
+    },
+    {
+      "perturbation": "truncation",
+      "level": 40.0,
+      "features": "semantic",
+      "acc_source": 0.12933333333333333,
+      "acc_lineage": 0.344,
+      "auc_human_vs_machine": 0.7169823062083843
+    },
+    {
+      "perturbation": "truncation",
+      "level": 30.0,
+      "features": "char_tfidf",
+      "acc_source": 0.14333333333333334,
+      "acc_lineage": 0.36533333333333334,
+      "auc_human_vs_machine": 0.7368178141011015
+    },
+    {
+      "perturbation": "truncation",
+      "level": 30.0,
+      "features": "semantic",
+      "acc_source": 0.1,
+      "acc_lineage": 0.2886666666666667,
+      "auc_human_vs_machine": 0.6745939554854903
+    },
+    {
+      "perturbation": "truncation",
+      "level": 20.0,
+      "features": "char_tfidf",
+      "acc_source": 0.114,
+      "acc_lineage": 0.2846666666666667,
+      "auc_human_vs_machine": 0.6975305440892778
+    },
+    {
+      "perturbation": "truncation",
+      "level": 20.0,
+      "features": "semantic",
+      "acc_source": 0.07466666666666667,
+      "acc_lineage": 0.238,
+      "auc_human_vs_machine": 0.626366446099276
+    },
+    {
+      "perturbation": "truncation",
+      "level": 10.0,
+      "features": "char_tfidf",
+      "acc_source": 0.06333333333333334,
+      "acc_lineage": 0.19333333333333333,
+      "auc_human_vs_machine": 0.609849820572922
+    },
+    {
+      "perturbation": "truncation",
+      "level": 10.0,
+      "features": "semantic",
+      "acc_source": 0.04666666666666667,
+      "acc_lineage": 0.14466666666666667,
+      "auc_human_vs_machine": 0.5797517061129664
+    }
+  ],
+  "degradation_regression": {
+    "deletion/char_tfidf": {
+      "OLS": {
+        "slope": -0.012426884387467498,
+        "intercept": 0.02070573934493529
+      },
+      "Huber": {
+        "slope": -0.009211923900373935,
+        "intercept": 0.014323143878584342
+      },
+      "Theil-Sen": {
+        "slope": -0.0044388542285089426,
+        "intercept": 0.0033245646236701462
+      },
+      "RANSAC": {
+        "slope": -0.005347863809902214,
+        "intercept": 0.006844401773364503,
+        "n_outliers": 15
+      },
+      "_huber_outliers": 57
+    },
+    "deletion/semantic": {
+      "OLS": {
+        "slope": -0.010192750172361497,
+        "intercept": 0.016928507161734614
+      },
+      "Huber": {
+        "slope": -0.009244623501014187,
+        "intercept": 0.012920389637802494
+      },
+      "Theil-Sen": {
+        "slope": -0.004727960552166469,
+        "intercept": 0.002112304891789823
+      },
+      "RANSAC": {
+        "slope": -0.004493113163109592,
+        "intercept": -0.003968973712204062,
+        "n_outliers": 18
+      },
+      "_huber_outliers": 53
+    },
+    "swap/char_tfidf": {
+      "OLS": {
+        "slope": 0.0,
+        "intercept": 0.0
+      },
+      "Huber": {
+        "slope": 0.0,
+        "intercept": 0.0
+      },
+      "Theil-Sen": {
+        "slope": 0.0,
+        "intercept": 0.0
+      },
+      "RANSAC": {
+        "slope": 0.0,
+        "intercept": 0.0,
+        "n_outliers": 0
+      },
+      "_huber_outliers": 0
+    },
+    "swap/semantic": {
+      "OLS": {
+        "slope": 0.00034846033979758946,
+        "intercept": 0.0025836082918985915
+      },
+      "Huber": {
+        "slope": -0.0006429066338304188,
+        "intercept": 0.0044021651188396555
+      },
+      "Theil-Sen": {
+        "slope": 0.0004229037847500434,
+        "intercept": 0.0007124151254461473
+      },
+      "RANSAC": {
+        "slope": 0.004182006027847048,
+        "intercept": -0.008860353580803589,
+        "n_outliers": 27
+      },
+      "_huber_outliers": 55
+    },
+    "typo/char_tfidf": {
+      "OLS": {
+        "slope": -0.005385402443072311,
+        "intercept": 0.011109931748451119
+      },
+      "Huber": {
+        "slope": -0.004582621795340944,
+        "intercept": 0.010141916848897467
+      },
+      "Theil-Sen": {
+        "slope": -0.001147744108538203,
+        "intercept": 0.0011428522528789176
+      },
+      "RANSAC": {
+        "slope": -0.010311428544265427,
+        "intercept": 0.027336651306619865,
+        "n_outliers": 20
+      },
+      "_huber_outliers": 58
+    },
+    "typo/semantic": {
+      "OLS": {
+        "slope": -0.013973225747957065,
+        "intercept": -0.018188741514017004
+      },
+      "Huber": {
+        "slope": -0.016207355502720244,
+        "intercept": -0.018308912316489286
+      },
+      "Theil-Sen": {
+        "slope": -0.018764274793371293,
+        "intercept": -0.007362574727209158
+      },
+      "RANSAC": {
+        "slope": -0.010692128906124152,
+        "intercept": -0.04697262510449705,
+        "n_outliers": 17
+      },
+      "_huber_outliers": 52
+    }
+  },
+  "size_regression": {
+    "OLS": {
+      "slope": -0.0004984643820939365,
+      "intercept": 0.9138905757722737,
+      "slope_ci95": [
+        -0.016322308692383214,
+        0.015936794520413522
+      ]
+    },
+    "Huber": {
+      "slope": -0.0027193449227441587,
+      "intercept": 0.9150417377066598,
+      "slope_ci95": [
+        -0.021359792224062476,
+        0.0183888222001841
+      ]
+    },
+    "Theil-Sen": {
+      "slope": 0.0005953153931518413,
+      "intercept": 0.9148518566135228,
+      "slope_ci95": [
+        -0.016528770736564412,
+        0.028601730652340184
+      ]
+    },
+    "RANSAC": {
+      "slope": 0.004400779672603255,
+      "intercept": 0.9127954730716081,
+      "n_outliers": 1
+    },
+    "_huber_outliers": 10,
+    "within_lineage_ols_slopes": {
+      "OPT": 0.01697896361552773,
+      "T5": 0.004367431043809288,
+      "LLaMA": -0.04749442077525076
+    },
+    "RANSAC_outlier_models": [
+      "text-davinci-002"
+    ],
+    "Huber_outlier_models": [
+      "llama-30B",
+      "llama-65B",
+      "opt-2.7b",
+      "opt-13b",
+      "opt-30b",
+      "flan-t5-small",
+      "flan-t5-xl",
+      "bloom-7b",
+      "gpt-neox-20b",
+      "text-davinci-002"
+    ]
+  },
+  "ood_detection": {
+    "GPT-4 original": {
+      "auc_char": 0.48072537591060893,
+      "auc_semantic": 0.55832365216643,
+      "n": 1555
+    },
+    "GPT-4 paraphrased": {
+      "auc_char": 0.4809038713910761,
+      "auc_semantic": 0.5680938320209974,
+      "n": 1562
+    },
+    "human paraphrased (as 'machine')": {
+      "auc_char": 0.4646555118110236,
+      "auc_semantic": 0.522373687664042,
+      "n": 1562
+    }
+  }
+}

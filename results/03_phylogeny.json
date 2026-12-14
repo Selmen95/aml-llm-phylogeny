@@ -1,0 +1,1975 @@
+{
+  "sensitivity": [
+    {
+      "representation": "semantic",
+      "words": 100,
+      "linkage": "average",
+      "mantel_rho": 0.454380581584564,
+      "mantel_p": 0.003992015968063872,
+      "coph_vs_truth_spearman": 0.4540468419912049,
+      "ari_lineage": 0.16047262281974592,
+      "monophyletic_lineages": 1,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "semantic",
+      "words": 100,
+      "linkage": "complete",
+      "mantel_rho": 0.454380581584564,
+      "mantel_p": 0.003992015968063872,
+      "coph_vs_truth_spearman": 0.34267333619278334,
+      "ari_lineage": 0.40996597958775266,
+      "monophyletic_lineages": 1,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "semantic",
+      "words": 100,
+      "linkage": "ward",
+      "mantel_rho": 0.454380581584564,
+      "mantel_p": 0.003992015968063872,
+      "coph_vs_truth_spearman": 0.406572142463139,
+      "ari_lineage": 0.44947692307692305,
+      "monophyletic_lineages": 1,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "semantic",
+      "words": 100,
+      "linkage": "single",
+      "mantel_rho": 0.454380581584564,
+      "mantel_p": 0.003992015968063872,
+      "coph_vs_truth_spearman": 0.5180712384596863,
+      "ari_lineage": 0.08667032364234778,
+      "monophyletic_lineages": 1,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "lm",
+      "words": 100,
+      "linkage": "average",
+      "mantel_rho": 0.19306743376075672,
+      "mantel_p": 0.041916167664670656,
+      "coph_vs_truth_spearman": 0.12293528060290922,
+      "ari_lineage": 0.3316407489685814,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "lm",
+      "words": 100,
+      "linkage": "complete",
+      "mantel_rho": 0.19306743376075672,
+      "mantel_p": 0.041916167664670656,
+      "coph_vs_truth_spearman": 0.11658465461889697,
+      "ari_lineage": 0.19606665665815942,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "lm",
+      "words": 100,
+      "linkage": "ward",
+      "mantel_rho": 0.19306743376075672,
+      "mantel_p": 0.041916167664670656,
+      "coph_vs_truth_spearman": 0.1884888017674428,
+      "ari_lineage": 0.19606665665815942,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "lm",
+      "words": 100,
+      "linkage": "single",
+      "mantel_rho": 0.19306743376075672,
+      "mantel_p": 0.041916167664670656,
+      "coph_vs_truth_spearman": 0.2904416808055881,
+      "ari_lineage": 0.2658448610725752,
+      "monophyletic_lineages": 1,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "style",
+      "words": 100,
+      "linkage": "average",
+      "mantel_rho": 0.2835671389868732,
+      "mantel_p": 0.005988023952095809,
+      "coph_vs_truth_spearman": 0.33869570443077796,
+      "ari_lineage": 0.34328295725708546,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "style",
+      "words": 100,
+      "linkage": "complete",
+      "mantel_rho": 0.2835671389868732,
+      "mantel_p": 0.005988023952095809,
+      "coph_vs_truth_spearman": 0.32986213338805576,
+      "ari_lineage": 0.4448174569869912,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "style",
+      "words": 100,
+      "linkage": "ward",
+      "mantel_rho": 0.2835671389868732,
+      "mantel_p": 0.005988023952095809,
+      "coph_vs_truth_spearman": 0.346733586242668,
+      "ari_lineage": 0.48603894527266545,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "style",
+      "words": 100,
+      "linkage": "single",
+      "mantel_rho": 0.2835671389868732,
+      "mantel_p": 0.005988023952095809,
+      "coph_vs_truth_spearman": 0.3996287801102916,
+      "ari_lineage": 0.3653119633657699,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "combined",
+      "words": 100,
+      "linkage": "average",
+      "mantel_rho": 0.21107241917359965,
+      "mantel_p": 0.013972055888223553,
+      "coph_vs_truth_spearman": 0.1284175492176056,
+      "ari_lineage": 0.3316407489685814,
+      "monophyletic_lineages": 1,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "combined",
+      "words": 100,
+      "linkage": "complete",
+      "mantel_rho": 0.21107241917359965,
+      "mantel_p": 0.013972055888223553,
+      "coph_vs_truth_spearman": 0.117649289719271,
+      "ari_lineage": 0.3730814639905549,
+      "monophyletic_lineages": 2,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "combined",
+      "words": 100,
+      "linkage": "ward",
+      "mantel_rho": 0.21107241917359965,
+      "mantel_p": 0.013972055888223553,
+      "coph_vs_truth_spearman": 0.2153452903151635,
+      "ari_lineage": 0.25281489265875995,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "combined",
+      "words": 100,
+      "linkage": "single",
+      "mantel_rho": 0.21107241917359965,
+      "mantel_p": 0.013972055888223553,
+      "coph_vs_truth_spearman": 0.3185254520066755,
+      "ari_lineage": 0.3316407489685814,
+      "monophyletic_lineages": 1,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "semantic",
+      "words": 20,
+      "linkage": "average",
+      "mantel_rho": 0.457066089676254,
+      "mantel_p": 0.001996007984031936,
+      "coph_vs_truth_spearman": 0.5051135054005449,
+      "ari_lineage": 0.10663144724037259,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "semantic",
+      "words": 20,
+      "linkage": "complete",
+      "mantel_rho": 0.457066089676254,
+      "mantel_p": 0.001996007984031936,
+      "coph_vs_truth_spearman": 0.4815787567448502,
+      "ari_lineage": 0.10663144724037259,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "semantic",
+      "words": 20,
+      "linkage": "ward",
+      "mantel_rho": 0.457066089676254,
+      "mantel_p": 0.001996007984031936,
+      "coph_vs_truth_spearman": 0.362690578476019,
+      "ari_lineage": 0.3826651631216705,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "semantic",
+      "words": 20,
+      "linkage": "single",
+      "mantel_rho": 0.457066089676254,
+      "mantel_p": 0.001996007984031936,
+      "coph_vs_truth_spearman": 0.4914362391389258,
+      "ari_lineage": 0.06692265496434449,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "lm",
+      "words": 20,
+      "linkage": "average",
+      "mantel_rho": 0.2323442688912444,
+      "mantel_p": 0.01996007984031936,
+      "coph_vs_truth_spearman": 0.09744971886127703,
+      "ari_lineage": 0.28230980751604035,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "lm",
+      "words": 20,
+      "linkage": "complete",
+      "mantel_rho": 0.2323442688912444,
+      "mantel_p": 0.01996007984031936,
+      "coph_vs_truth_spearman": 0.08439416164317784,
+      "ari_lineage": 0.11995758609561569,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "lm",
+      "words": 20,
+      "linkage": "ward",
+      "mantel_rho": 0.2323442688912444,
+      "mantel_p": 0.01996007984031936,
+      "coph_vs_truth_spearman": 0.20768864505654402,
+      "ari_lineage": 0.11995758609561569,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "lm",
+      "words": 20,
+      "linkage": "single",
+      "mantel_rho": 0.2323442688912444,
+      "mantel_p": 0.01996007984031936,
+      "coph_vs_truth_spearman": 0.2558940018280028,
+      "ari_lineage": 0.26002748969136574,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "style",
+      "words": 20,
+      "linkage": "average",
+      "mantel_rho": 0.3949954326133822,
+      "mantel_p": 0.001996007984031936,
+      "coph_vs_truth_spearman": 0.3894488008992796,
+      "ari_lineage": 0.4599338694534025,
+      "monophyletic_lineages": 1,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "style",
+      "words": 20,
+      "linkage": "complete",
+      "mantel_rho": 0.3949954326133822,
+      "mantel_p": 0.001996007984031936,
+      "coph_vs_truth_spearman": 0.30015384874524137,
+      "ari_lineage": 0.34448732353084854,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "style",
+      "words": 20,
+      "linkage": "ward",
+      "mantel_rho": 0.3949954326133822,
+      "mantel_p": 0.001996007984031936,
+      "coph_vs_truth_spearman": 0.41397241638771987,
+      "ari_lineage": 0.5097391878507759,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "style",
+      "words": 20,
+      "linkage": "single",
+      "mantel_rho": 0.3949954326133822,
+      "mantel_p": 0.001996007984031936,
+      "coph_vs_truth_spearman": 0.5443152431290204,
+      "ari_lineage": 0.1171416655081329,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "combined",
+      "words": 20,
+      "linkage": "average",
+      "mantel_rho": 0.2710422181608005,
+      "mantel_p": 0.007984031936127744,
+      "coph_vs_truth_spearman": 0.1105706869787828,
+      "ari_lineage": 0.22853929776333876,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "combined",
+      "words": 20,
+      "linkage": "complete",
+      "mantel_rho": 0.2710422181608005,
+      "mantel_p": 0.007984031936127744,
+      "coph_vs_truth_spearman": 0.18211179887383228,
+      "ari_lineage": 0.18408570058093054,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "combined",
+      "words": 20,
+      "linkage": "ward",
+      "mantel_rho": 0.2710422181608005,
+      "mantel_p": 0.007984031936127744,
+      "coph_vs_truth_spearman": 0.201082731041995,
+      "ari_lineage": 0.18408570058093054,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    },
+    {
+      "representation": "combined",
+      "words": 20,
+      "linkage": "single",
+      "mantel_rho": 0.2710422181608005,
+      "mantel_p": 0.007984031936127744,
+      "coph_vs_truth_spearman": 0.3396737861096149,
+      "ari_lineage": 0.26002748969136574,
+      "monophyletic_lineages": 0,
+      "n_multi_member_lineages": 5
+    }
+  ],
+  "max_over_configs_null_q95": 0.2969424239234539,
+  "main": {
+    "coph_vs_truth_spearman": 0.1284175492176056,
+    "ari_lineage": 0.3316407489685814,
+    "monophyletic_lineages": 1,
+    "n_multi_member_lineages": 5,
+    "monophyly": {
+      "OPT": false,
+      "T5": false,
+      "GPT-J/NeoX": false,
+      "GPT-3.x": false,
+      "LLaMA": true
+    },
+    "mantel_rho": 0.21107241917359965,
+    "mantel_p": 0.014992503748125937,
+    "coph_null_mean": 0.001858939241827342,
+    "coph_null_q95": 0.18941468485698332,
+    "coph_perm_p": 0.09845077461269365,
+    "coph_perm_p_selection_corrected": 0.42278860569715143,
+    "bootstrap_coph_mean": 0.12800064028550973,
+    "bootstrap_coph_q05": 0.11453242209857824,
+    "bootstrap_coph_q95": 0.1444060432932219,
+    "lineage_bootstrap_support": {
+      "OPT": 0.0,
+      "T5": 0.0,
+      "GPT-J/NeoX": 0.0,
+      "GPT-3.x": 0.005,
+      "LLaMA": 0.6
+    },
+    "clade_support": [
+      [
+        [
+          "bloom-7b",
+          "flan-t5-base",
+          "flan-t5-large",
+          "flan-t5-small",
+          "flan-t5-xl",
+          "flan-t5-xxl",
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "gpt-j-6b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b",
+          "t0-11b",
+          "t0-3b",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        1.0
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "opt-1.3b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        1.0
+      ],
+      [
+        [
+          "gpt-neox-20b",
+          "opt-13b"
+        ],
+        1.0
+      ],
+      [
+        [
+          "flan-t5-xl",
+          "human"
+        ],
+        1.0
+      ],
+      [
+        [
+          "gpt-3.5-turbo",
+          "text-davinci-003"
+        ],
+        0.98
+      ],
+      [
+        [
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "text-davinci-002"
+        ],
+        0.955
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "opt-2.7b",
+          "opt-iml-30b"
+        ],
+        0.945
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-max-1.3b"
+        ],
+        0.925
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-large",
+          "flan-t5-xxl",
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-125m",
+          "t0-11b",
+          "t0-3b",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        0.85
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-large",
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-125m",
+          "t0-11b",
+          "t0-3b",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        0.845
+      ],
+      [
+        [
+          "bloom-7b",
+          "flan-t5-small",
+          "flan-t5-xl",
+          "gpt-j-6b",
+          "human",
+          "opt-1.3b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.84
+      ],
+      [
+        [
+          "flan-t5-small",
+          "flan-t5-xl",
+          "human"
+        ],
+        0.83
+      ],
+      [
+        [
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        0.825
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-iml-max-1.3b"
+        ],
+        0.815
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-6.7b",
+          "opt-iml-max-1.3b"
+        ],
+        0.815
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-iml-30b"
+        ],
+        0.77
+      ],
+      [
+        [
+          "llama-30B",
+          "llama-65B"
+        ],
+        0.72
+      ],
+      [
+        [
+          "llama-13B",
+          "llama-7B"
+        ],
+        0.715
+      ],
+      [
+        [
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "t0-3b",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        0.68
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-large"
+        ],
+        0.66
+      ],
+      [
+        [
+          "gpt-j-6b",
+          "opt-2.7b"
+        ],
+        0.635
+      ],
+      [
+        [
+          "gpt-j-6b",
+          "opt-2.7b",
+          "opt-iml-30b"
+        ],
+        0.63
+      ],
+      [
+        [
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B"
+        ],
+        0.6
+      ],
+      [
+        [
+          "glm-130b",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "text-davinci-002"
+        ],
+        0.535
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-large",
+          "t0-11b"
+        ],
+        0.465
+      ],
+      [
+        [
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-125m",
+          "t0-3b",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        0.445
+      ]
+    ],
+    "drivers": {
+      "same_lineage": {
+        "mean_dist_same": 0.5318036643291436,
+        "mean_dist_diff": 0.8537567028499579,
+        "ratio": 0.622898376731813
+      },
+      "same_tuning": {
+        "mean_dist_same": 0.7657659188361281,
+        "mean_dist_diff": 0.8175098722136818,
+        "ratio": 0.9367054085384442
+      },
+      "same_arch": {
+        "mean_dist_same": 0.7616955284666562,
+        "mean_dist_diff": 0.8384285186641155,
+        "ratio": 0.9084799854855612
+      },
+      "spearman_dist_vs_dlogsize": 0.001503374859623309,
+      "spearman_dist_vs_dlogsize_within_lineage": 0.3132161874571133
+    },
+    "detectability": {
+      "llama-7B": 1.1501232444309109,
+      "llama-13B": 1.108321834106568,
+      "llama-30B": 1.0411561140727932,
+      "llama-65B": 1.0385423894164738,
+      "opt-125m": 0.9605802532275031,
+      "opt-350m": 0.6469653997321931,
+      "opt-1.3b": 0.6509450896168315,
+      "opt-2.7b": 0.5283134705949243,
+      "opt-6.7b": 0.5326270396242212,
+      "opt-13b": 0.8586937951267986,
+      "opt-30b": 0.5472768926641558,
+      "opt-iml-max-1.3b": 0.611995461274977,
+      "opt-iml-30b": 0.4503869243024227,
+      "flan-t5-small": 0.5543986802146545,
+      "flan-t5-base": 0.9739440922767488,
+      "flan-t5-large": 0.7715742536490718,
+      "flan-t5-xl": 0.3265817099562064,
+      "flan-t5-xxl": 1.0269186041064486,
+      "t0-3b": 1.0115456024699665,
+      "t0-11b": 0.7356807719210028,
+      "bloom-7b": 0.5483929526498773,
+      "glm-130b": 1.3177127150673684,
+      "gpt-j-6b": 0.5077710472460917,
+      "gpt-neox-20b": 1.1319638283664308,
+      "text-davinci-002": 0.9787737912795194,
+      "text-davinci-003": 1.052619494538441,
+      "gpt-3.5-turbo": 1.0131362351862416
+    },
+    "nearest_neighbour": {
+      "llama-7B": "llama-13B",
+      "llama-13B": "llama-7B",
+      "llama-30B": "llama-65B",
+      "llama-65B": "llama-30B",
+      "opt-125m": "text-davinci-002",
+      "opt-350m": "opt-1.3b",
+      "opt-1.3b": "opt-iml-max-1.3b",
+      "opt-2.7b": "gpt-j-6b",
+      "opt-6.7b": "opt-1.3b",
+      "opt-13b": "gpt-neox-20b",
+      "opt-30b": "gpt-j-6b",
+      "opt-iml-max-1.3b": "opt-1.3b",
+      "opt-iml-30b": "opt-2.7b",
+      "flan-t5-small": "flan-t5-large",
+      "flan-t5-base": "flan-t5-large",
+      "flan-t5-large": "flan-t5-base",
+      "flan-t5-xl": "human",
+      "flan-t5-xxl": "t0-3b",
+      "t0-3b": "llama-65B",
+      "t0-11b": "flan-t5-large",
+      "bloom-7b": "opt-2.7b",
+      "glm-130b": "llama-7B",
+      "gpt-j-6b": "opt-2.7b",
+      "gpt-neox-20b": "opt-13b",
+      "text-davinci-002": "llama-30B",
+      "text-davinci-003": "text-davinci-002",
+      "gpt-3.5-turbo": "text-davinci-003",
+      "human": "flan-t5-xl"
+    },
+    "gpt4_placement": {
+      "gpt4": {
+        "nearest": [
+          [
+            "flan-t5-large",
+            0.38527267561209017
+          ],
+          [
+            "opt-iml-max-1.3b",
+            0.42799365882449286
+          ],
+          [
+            "t0-11b",
+            0.4292582716887384
+          ],
+          [
+            "flan-t5-small",
+            0.43115517156549654
+          ],
+          [
+            "opt-1.3b",
+            0.4712300735701099
+          ]
+        ],
+        "dist_to_human": 0.513172299375655,
+        "rank_of_human": 7,
+        "norm": 0.513172299375655
+      },
+      "gpt4_para": {
+        "nearest": [
+          [
+            "human",
+            0.2491603503645793
+          ],
+          [
+            "flan-t5-xl",
+            0.3777255285963539
+          ],
+          [
+            "flan-t5-small",
+            0.46000615264606887
+          ],
+          [
+            "opt-iml-30b",
+            0.5038595853849437
+          ],
+          [
+            "opt-6.7b",
+            0.5278621047767341
+          ]
+        ],
+        "dist_to_human": 0.2491603503645793,
+        "rank_of_human": 1,
+        "norm": 0.24916035036457929
+      },
+      "human_para": {
+        "nearest": [
+          [
+            "human",
+            0.18459130559617704
+          ],
+          [
+            "flan-t5-xl",
+            0.3275017758754062
+          ],
+          [
+            "flan-t5-small",
+            0.5032100734982539
+          ],
+          [
+            "opt-iml-30b",
+            0.5129518722041644
+          ],
+          [
+            "opt-6.7b",
+            0.5719659298678442
+          ]
+        ],
+        "dist_to_human": 0.18459130559617704,
+        "rank_of_human": 1,
+        "norm": 0.18459130559617704
+      }
+    },
+    "leaf_order": [
+      "opt-13b",
+      "gpt-neox-20b",
+      "flan-t5-xxl",
+      "t0-11b",
+      "flan-t5-base",
+      "flan-t5-large",
+      "opt-125m",
+      "t0-3b",
+      "text-davinci-003",
+      "gpt-3.5-turbo",
+      "glm-130b",
+      "text-davinci-002",
+      "llama-30B",
+      "llama-65B",
+      "llama-7B",
+      "llama-13B",
+      "opt-350m",
+      "opt-6.7b",
+      "opt-1.3b",
+      "opt-iml-max-1.3b",
+      "opt-30b",
+      "bloom-7b",
+      "opt-iml-30b",
+      "opt-2.7b",
+      "gpt-j-6b",
+      "flan-t5-small",
+      "flan-t5-xl",
+      "human"
+    ]
+  },
+  "semantic": {
+    "coph_vs_truth_spearman": 0.4540468419912049,
+    "ari_lineage": 0.16047262281974592,
+    "monophyletic_lineages": 1,
+    "n_multi_member_lineages": 5,
+    "monophyly": {
+      "OPT": false,
+      "T5": false,
+      "GPT-J/NeoX": false,
+      "GPT-3.x": false,
+      "LLaMA": true
+    },
+    "mantel_rho": 0.454380581584564,
+    "mantel_p": 0.0009995002498750624,
+    "coph_null_mean": -0.002485756938577265,
+    "coph_null_q95": 0.19382907075268738,
+    "coph_perm_p": 0.0004997501249375312,
+    "coph_perm_p_selection_corrected": 0.0014992503748125937,
+    "bootstrap_coph_mean": 0.49907016217568645,
+    "bootstrap_coph_q05": 0.4475030292681691,
+    "bootstrap_coph_q95": 0.5304814153819511,
+    "lineage_bootstrap_support": {
+      "OPT": 0.0,
+      "T5": 0.0,
+      "GPT-J/NeoX": 0.0,
+      "GPT-3.x": 0.0,
+      "LLaMA": 0.29
+    },
+    "clade_support": [
+      [
+        [
+          "bloom-7b",
+          "flan-t5-base",
+          "flan-t5-large",
+          "flan-t5-xl",
+          "flan-t5-xxl",
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b",
+          "t0-11b",
+          "t0-3b",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        1.0
+      ],
+      [
+        [
+          "glm-130b",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "text-davinci-002"
+        ],
+        0.995
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "human",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.945
+      ],
+      [
+        [
+          "flan-t5-xl",
+          "flan-t5-xxl"
+        ],
+        0.845
+      ],
+      [
+        [
+          "bloom-7b",
+          "glm-130b",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b",
+          "text-davinci-002"
+        ],
+        0.83
+      ],
+      [
+        [
+          "gpt-3.5-turbo",
+          "text-davinci-003"
+        ],
+        0.83
+      ],
+      [
+        [
+          "bloom-7b",
+          "flan-t5-base",
+          "flan-t5-large",
+          "flan-t5-xl",
+          "flan-t5-xxl",
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b",
+          "t0-11b",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        0.785
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "human",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.665
+      ],
+      [
+        [
+          "gpt-neox-20b",
+          "opt-13b"
+        ],
+        0.62
+      ],
+      [
+        [
+          "glm-130b",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B"
+        ],
+        0.55
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "opt-1.3b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.395
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.375
+      ],
+      [
+        [
+          "gpt-j-6b",
+          "opt-1.3b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.32
+      ],
+      [
+        [
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B"
+        ],
+        0.29
+      ],
+      [
+        [
+          "llama-30B",
+          "llama-7B"
+        ],
+        0.285
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-2.7b"
+        ],
+        0.245
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.24
+      ],
+      [
+        [
+          "gpt-j-6b",
+          "opt-30b"
+        ],
+        0.215
+      ],
+      [
+        [
+          "bloom-7b",
+          "flan-t5-base",
+          "flan-t5-large",
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b",
+          "t0-11b",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        0.19
+      ],
+      [
+        [
+          "llama-13B",
+          "llama-30B",
+          "llama-7B"
+        ],
+        0.185
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-2.7b",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.17
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-2.7b",
+          "opt-6.7b",
+          "opt-iml-30b"
+        ],
+        0.155
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-2.7b",
+          "opt-6.7b"
+        ],
+        0.135
+      ],
+      [
+        [
+          "flan-t5-large",
+          "t0-11b"
+        ],
+        0.065
+      ],
+      [
+        [
+          "bloom-7b",
+          "flan-t5-large",
+          "glm-130b",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b",
+          "t0-11b",
+          "text-davinci-002"
+        ],
+        0.01
+      ],
+      [
+        [
+          "bloom-7b",
+          "flan-t5-base",
+          "flan-t5-large",
+          "glm-130b",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b",
+          "t0-11b",
+          "text-davinci-002"
+        ],
+        0.0
+      ]
+    ],
+    "drivers": {
+      "same_lineage": {
+        "mean_dist_same": 0.0918122738487778,
+        "mean_dist_diff": 0.12146601645657315,
+        "ratio": 0.7558679911232847
+      },
+      "same_tuning": {
+        "mean_dist_same": 0.10576947369516841,
+        "mean_dist_diff": 0.1253399501092283,
+        "ratio": 0.8438608249244948
+      },
+      "same_arch": {
+        "mean_dist_same": 0.09684749801905258,
+        "mean_dist_diff": 0.14437820671082002,
+        "ratio": 0.6707902821720989
+      },
+      "spearman_dist_vs_dlogsize": 0.1350864725189275,
+      "spearman_dist_vs_dlogsize_within_lineage": 0.2678650025376737
+    },
+    "detectability": {
+      "llama-7B": 0.08554636887218733,
+      "llama-13B": 0.09070856155373289,
+      "llama-30B": 0.08265151998101847,
+      "llama-65B": 0.08139783925262399,
+      "opt-125m": 0.08992132778304524,
+      "opt-350m": 0.10059549103144225,
+      "opt-1.3b": 0.07535539926715892,
+      "opt-2.7b": 0.08142343763375483,
+      "opt-6.7b": 0.07458770967122991,
+      "opt-13b": 0.08978269414236213,
+      "opt-30b": 0.08364478390830782,
+      "opt-iml-max-1.3b": 0.06991872859523776,
+      "opt-iml-30b": 0.07462707045690424,
+      "flan-t5-small": 0.16502473422131603,
+      "flan-t5-base": 0.11844864004409399,
+      "flan-t5-large": 0.11671426941218795,
+      "flan-t5-xl": 0.1356235623072348,
+      "flan-t5-xxl": 0.1113336417863176,
+      "t0-3b": 0.15097009591789212,
+      "t0-11b": 0.10903166544006664,
+      "bloom-7b": 0.08711756253733055,
+      "glm-130b": 0.09337943134036962,
+      "gpt-j-6b": 0.07967584919301733,
+      "gpt-neox-20b": 0.09167043579948429,
+      "text-davinci-002": 0.07650504076791871,
+      "text-davinci-003": 0.1142290445707767,
+      "gpt-3.5-turbo": 0.14952059497210618
+    },
+    "nearest_neighbour": {
+      "llama-7B": "llama-30B",
+      "llama-13B": "llama-7B",
+      "llama-30B": "llama-7B",
+      "llama-65B": "llama-30B",
+      "opt-125m": "opt-1.3b",
+      "opt-350m": "opt-125m",
+      "opt-1.3b": "opt-2.7b",
+      "opt-2.7b": "opt-1.3b",
+      "opt-6.7b": "opt-2.7b",
+      "opt-13b": "opt-30b",
+      "opt-30b": "opt-2.7b",
+      "opt-iml-max-1.3b": "opt-6.7b",
+      "opt-iml-30b": "opt-2.7b",
+      "flan-t5-small": "flan-t5-base",
+      "flan-t5-base": "text-davinci-002",
+      "flan-t5-large": "text-davinci-002",
+      "flan-t5-xl": "flan-t5-xxl",
+      "flan-t5-xxl": "flan-t5-xl",
+      "t0-3b": "llama-13B",
+      "t0-11b": "llama-30B",
+      "bloom-7b": "opt-2.7b",
+      "glm-130b": "llama-7B",
+      "gpt-j-6b": "opt-2.7b",
+      "gpt-neox-20b": "opt-13b",
+      "text-davinci-002": "llama-30B",
+      "text-davinci-003": "text-davinci-002",
+      "gpt-3.5-turbo": "text-davinci-003",
+      "human": "opt-iml-max-1.3b"
+    },
+    "gpt4_placement": {
+      "gpt4": {
+        "nearest": [
+          [
+            "human",
+            0.09654801975538363
+          ],
+          [
+            "text-davinci-003",
+            0.10280075389835046
+          ],
+          [
+            "opt-iml-max-1.3b",
+            0.10918242477243346
+          ],
+          [
+            "text-davinci-002",
+            0.10951411556153615
+          ],
+          [
+            "bloom-7b",
+            0.11067670000001963
+          ]
+        ],
+        "dist_to_human": 0.09654801975538363,
+        "rank_of_human": 1,
+        "norm": 0.09654801975538363
+      },
+      "gpt4_para": {
+        "nearest": [
+          [
+            "human",
+            0.09926414019047569
+          ],
+          [
+            "text-davinci-003",
+            0.10423525855087003
+          ],
+          [
+            "text-davinci-002",
+            0.11622019710491213
+          ],
+          [
+            "opt-iml-max-1.3b",
+            0.1175802818594241
+          ],
+          [
+            "llama-65B",
+            0.12074994865098869
+          ]
+        ],
+        "dist_to_human": 0.09926414019047569,
+        "rank_of_human": 1,
+        "norm": 0.09926414019047569
+      },
+      "human_para": {
+        "nearest": [
+          [
+            "human",
+            0.07388890754283939
+          ],
+          [
+            "opt-iml-max-1.3b",
+            0.10070635152888718
+          ],
+          [
+            "opt-1.3b",
+            0.10644312027735957
+          ],
+          [
+            "opt-6.7b",
+            0.10786335155203472
+          ],
+          [
+            "text-davinci-002",
+            0.10881402359121745
+          ]
+        ],
+        "dist_to_human": 0.07388890754283939,
+        "rank_of_human": 1,
+        "norm": 0.07388890754283939
+      }
+    },
+    "leaf_order": [
+      "flan-t5-small",
+      "t0-3b",
+      "flan-t5-xl",
+      "flan-t5-xxl",
+      "text-davinci-003",
+      "gpt-3.5-turbo",
+      "flan-t5-base",
+      "text-davinci-002",
+      "glm-130b",
+      "llama-65B",
+      "llama-13B",
+      "llama-7B",
+      "llama-30B",
+      "opt-350m",
+      "human",
+      "opt-13b",
+      "gpt-neox-20b",
+      "opt-125m",
+      "bloom-7b",
+      "opt-30b",
+      "gpt-j-6b",
+      "opt-iml-max-1.3b",
+      "opt-iml-30b",
+      "opt-6.7b",
+      "opt-1.3b",
+      "opt-2.7b",
+      "flan-t5-large",
+      "t0-11b"
+    ]
+  },
+  "style": {
+    "coph_vs_truth_spearman": 0.33869570443077796,
+    "ari_lineage": 0.34328295725708546,
+    "monophyletic_lineages": 0,
+    "n_multi_member_lineages": 5,
+    "monophyly": {
+      "OPT": false,
+      "T5": false,
+      "GPT-J/NeoX": false,
+      "GPT-3.x": false,
+      "LLaMA": false
+    },
+    "mantel_rho": 0.2835671389868732,
+    "mantel_p": 0.001999000499750125,
+    "coph_null_mean": -0.0004651885117742909,
+    "coph_null_q95": 0.08430445662106469,
+    "coph_perm_p": 0.0004997501249375312,
+    "coph_perm_p_selection_corrected": 0.022988505747126436,
+    "bootstrap_coph_mean": 0.34935454215922124,
+    "bootstrap_coph_q05": 0.34178844705650824,
+    "bootstrap_coph_q95": 0.3565093996170319,
+    "lineage_bootstrap_support": {
+      "OPT": 0.0,
+      "T5": 0.0,
+      "GPT-J/NeoX": 0.0,
+      "GPT-3.x": 0.0,
+      "LLaMA": 0.3
+    },
+    "clade_support": [
+      [
+        [
+          "glm-130b",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B"
+        ],
+        1.0
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "gpt-neox-20b",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-13b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        1.0
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-large",
+          "flan-t5-small",
+          "flan-t5-xl",
+          "flan-t5-xxl",
+          "glm-130b",
+          "gpt-3.5-turbo",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "t0-11b",
+          "t0-3b",
+          "text-davinci-002",
+          "text-davinci-003"
+        ],
+        1.0
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-350m",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.995
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "opt-1.3b",
+          "opt-125m",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-6.7b",
+          "opt-iml-30b",
+          "opt-iml-max-1.3b"
+        ],
+        0.995
+      ],
+      [
+        [
+          "gpt-neox-20b",
+          "opt-13b"
+        ],
+        0.995
+      ],
+      [
+        [
+          "glm-130b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "text-davinci-002"
+        ],
+        0.99
+      ],
+      [
+        [
+          "gpt-3.5-turbo",
+          "text-davinci-003"
+        ],
+        0.99
+      ],
+      [
+        [
+          "human",
+          "text-davinci-002"
+        ],
+        0.985
+      ],
+      [
+        [
+          "bloom-7b",
+          "gpt-j-6b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-iml-30b"
+        ],
+        0.975
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-125m",
+          "opt-6.7b",
+          "opt-iml-max-1.3b"
+        ],
+        0.97
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-6.7b"
+        ],
+        0.955
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-large",
+          "flan-t5-xl",
+          "flan-t5-xxl",
+          "glm-130b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "text-davinci-002"
+        ],
+        0.93
+      ],
+      [
+        [
+          "t0-11b",
+          "t0-3b"
+        ],
+        0.905
+      ],
+      [
+        [
+          "opt-1.3b",
+          "opt-6.7b",
+          "opt-iml-max-1.3b"
+        ],
+        0.9
+      ],
+      [
+        [
+          "flan-t5-xxl",
+          "glm-130b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "text-davinci-002"
+        ],
+        0.85
+      ],
+      [
+        [
+          "gpt-j-6b",
+          "opt-2.7b",
+          "opt-iml-30b"
+        ],
+        0.695
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-large",
+          "flan-t5-xxl",
+          "glm-130b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "text-davinci-002"
+        ],
+        0.635
+      ],
+      [
+        [
+          "glm-130b",
+          "llama-7B"
+        ],
+        0.565
+      ],
+      [
+        [
+          "gpt-j-6b",
+          "opt-2.7b"
+        ],
+        0.54
+      ],
+      [
+        [
+          "llama-13B",
+          "llama-65B"
+        ],
+        0.465
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-xxl",
+          "glm-130b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "text-davinci-002"
+        ],
+        0.425
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-large",
+          "flan-t5-xl",
+          "flan-t5-xxl",
+          "glm-130b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "t0-11b",
+          "t0-3b",
+          "text-davinci-002"
+        ],
+        0.385
+      ],
+      [
+        [
+          "gpt-j-6b",
+          "opt-2.7b",
+          "opt-30b",
+          "opt-iml-30b"
+        ],
+        0.295
+      ],
+      [
+        [
+          "llama-13B",
+          "llama-30B",
+          "llama-65B"
+        ],
+        0.28
+      ],
+      [
+        [
+          "flan-t5-base",
+          "flan-t5-large",
+          "flan-t5-small",
+          "flan-t5-xl",
+          "flan-t5-xxl",
+          "glm-130b",
+          "human",
+          "llama-13B",
+          "llama-30B",
+          "llama-65B",
+          "llama-7B",
+          "t0-11b",
+          "t0-3b",
+          "text-davinci-002"
+        ],
+        0.1
+      ]
+    ],
+    "drivers": {
+      "same_lineage": {
+        "mean_dist_same": 0.13627962654692333,
+        "mean_dist_diff": 0.24275740220669276,
+        "ratio": 0.5613819612012891
+      },
+      "same_tuning": {
+        "mean_dist_same": 0.20737908409484276,
+        "mean_dist_diff": 0.23673341013959165,
+        "ratio": 0.8760026055154619
+      },
+      "same_arch": {
+        "mean_dist_same": 0.2026472314984091,
+        "mean_dist_diff": 0.25225193827985914,
+        "ratio": 0.8033525247825194
+      },
+      "spearman_dist_vs_dlogsize": -0.022588377686778262,
+      "spearman_dist_vs_dlogsize_within_lineage": 0.20633258481187663
+    },
+    "detectability": {
+      "llama-7B": 0.14195132757179635,
+      "llama-13B": 0.1320297288996518,
+      "llama-30B": 0.12818522297922255,
+      "llama-65B": 0.12504942269582006,
+      "opt-125m": 0.14269441524958942,
+      "opt-350m": 0.19290855455156636,
+      "opt-1.3b": 0.1559812354411942,
+      "opt-2.7b": 0.20756372019694788,
+      "opt-6.7b": 0.16655981735753697,
+      "opt-13b": 0.28352918169006563,
+      "opt-30b": 0.24188400177055044,
+      "opt-iml-max-1.3b": 0.16803360000092904,
+      "opt-iml-30b": 0.19698390829301926,
+      "flan-t5-small": 0.19936079216568717,
+      "flan-t5-base": 0.14624303034062333,
+      "flan-t5-large": 0.14716236550641165,
+      "flan-t5-xl": 0.16484814180321017,
+      "flan-t5-xxl": 0.1575808605939329,
+      "t0-3b": 0.19836480438285561,
+      "t0-11b": 0.1910749360616199,
+      "bloom-7b": 0.2046709871429468,
+      "glm-130b": 0.15011139990359956,
+      "gpt-j-6b": 0.20828849512802838,
+      "gpt-neox-20b": 0.31950020876437185,
+      "text-davinci-002": 0.08410813238286244,
+      "text-davinci-003": 0.13105223739285532,
+      "gpt-3.5-turbo": 0.2020402921977763
+    },
+    "nearest_neighbour": {
+      "llama-7B": "glm-130b",
+      "llama-13B": "llama-65B",
+      "llama-30B": "llama-65B",
+      "llama-65B": "llama-13B",
+      "opt-125m": "opt-iml-max-1.3b",
+      "opt-350m": "opt-2.7b",
+      "opt-1.3b": "opt-6.7b",
+      "opt-2.7b": "gpt-j-6b",
+      "opt-6.7b": "opt-1.3b",
+      "opt-13b": "opt-30b",
+      "opt-30b": "opt-2.7b",
+      "opt-iml-max-1.3b": "opt-6.7b",
+      "opt-iml-30b": "gpt-j-6b",
+      "flan-t5-small": "flan-t5-base",
+      "flan-t5-base": "text-davinci-002",
+      "flan-t5-large": "text-davinci-002",
+      "flan-t5-xl": "flan-t5-base",
+      "flan-t5-xxl": "llama-65B",
+      "t0-3b": "t0-11b",
+      "t0-11b": "t0-3b",
+      "bloom-7b": "gpt-j-6b",
+      "glm-130b": "llama-7B",
+      "gpt-j-6b": "opt-2.7b",
+      "gpt-neox-20b": "opt-13b",
+      "text-davinci-002": "human",
+      "text-davinci-003": "human",
+      "gpt-3.5-turbo": "text-davinci-003",
+      "human": "text-davinci-002"
+    },
+    "gpt4_placement": {
+      "gpt4": {
+        "nearest": [
+          [
+            "human",
+            0.14112461427213835
+          ],
+          [
+            "text-davinci-003",
+            0.14112983153958436
+          ],
+          [
+            "gpt-3.5-turbo",
+            0.17885155483057005
+          ],
+          [
+            "text-davinci-002",
+            0.1858833640181026
+          ],
+          [
+            "flan-t5-base",
+            0.20984326918753118
+          ]
+        ],
+        "dist_to_human": 0.14112461427213835,
+        "rank_of_human": 1,
+        "norm": 0.14112461427213835
+      },
+      "gpt4_para": {
+        "nearest": [
+          [
+            "text-davinci-003",
+            0.15763175514426844
+          ],
+          [
+            "human",
+            0.16178330081898284
+          ],
+          [
+            "gpt-3.5-turbo",
+            0.1983135828243627
+          ],
+          [
+            "text-davinci-002",
+            0.201053010285294
+          ],
+          [
+            "flan-t5-large",
+            0.21288437315499453
+          ]
+        ],
+        "dist_to_human": 0.16178330081898284,
+        "rank_of_human": 2,
+        "norm": 0.16178330081898284
+      },
+      "human_para": {
+        "nearest": [
+          [
+            "human",
+            0.14706706127380165
+          ],
+          [
+            "text-davinci-003",
+            0.1575809193302166
+          ],
+          [
+            "text-davinci-002",
+            0.17677403986666798
+          ],
+          [
+            "flan-t5-large",
+            0.19463240149420405
+          ],
+          [
+            "gpt-3.5-turbo",
+            0.19768806800805547
+          ]
+        ],
+        "dist_to_human": 0.14706706127380165,
+        "rank_of_human": 1,
+        "norm": 0.14706706127380167
+      }
+    },
+    "leaf_order": [
+      "opt-13b",
+      "gpt-neox-20b",
+      "opt-350m",
+      "bloom-7b",
+      "opt-30b",
+      "opt-iml-30b",
+      "opt-2.7b",
+      "gpt-j-6b",
+      "opt-125m",
+      "opt-iml-max-1.3b",
+      "opt-1.3b",
+      "opt-6.7b",
+      "text-davinci-003",
+      "gpt-3.5-turbo",
+      "flan-t5-small",
+      "t0-3b",
+      "t0-11b",
+      "flan-t5-xl",
+      "flan-t5-large",
+      "flan-t5-base",
+      "flan-t5-xxl",
+      "llama-7B",
+      "glm-130b",
+      "llama-30B",
+      "llama-13B",
+      "llama-65B",
+      "text-davinci-002",
+      "human"
+    ]
+  }
+}

@@ -10,8 +10,9 @@ BIC/AIC/ICL/silhouette, NMF, PCA/t-SNE/UMAP) recover the known family tree of th
 detectability on model size)?
 
 **Short answer.** Partially. Human-centred per-model profiles built from sentence embeddings (ρ = 0.45), stylometry
-(ρ = 0.34) or NMF "dialects" (ρ = 0.49) recover a significant part of the genealogy, robust to bootstrap, length control
-and a selection-corrected permutation test. The pre-registered pipeline, which also used perplexity features, failed
+(ρ = 0.34) recover a significant part of the genealogy, robust to bootstrap, length control and a selection-corrected
+permutation test (0.58 and 0.41 on the 27 models without the human leaf). NMF "dialects" reach ρ = 0.49, with a rank
+chosen by hand that the selection correction does not cover. The pipeline planned in advance, which also used perplexity features, failed
 (ρ = 0.13); the report documents this and the other failures.
 
 ## Data provenance
@@ -36,7 +37,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` downloads the data if needed, runs every step and rebuilds the PDF. Total time is about 3–4 h on a
+`run_all.py` downloads the data if needed, runs every step and rebuilds the PDF. Total time is about 3 h on a
 4-core laptop; most of it is step 02 (language-model features, ~2.5 h). Seeds are fixed in `src/common.py`
 (`SEED = 0`). To print the public link of this repository in the report:
 
@@ -51,6 +52,7 @@ python report/build_report.py --code-url https://github.com/<user>/aml-llm-phylo
 | 1 | `src/01_prepare_data.py` | prefix check, cleaning, balanced sampling | `data/processed/corpus.parquet`, `results/01_data_summary.json` |
 | 2 | `src/02_features.py` | sentence embeddings, LM profile (distilgpt2) | `data/processed/*.npy` |
 | 3 | `src/03_phylogeny.py` | profiles, trees (4 linkages × 4 representations × 2 lengths), permutation and selection-corrected tests, bootstrap clade support, GPT-4 placement | `fig_tree_*.png`, `results/03_phylogeny.json` |
+| 3b | `src/03b_no_human.py` | same score on the 27 models only (human leaf removed), from the saved pair distances; a few seconds | `results/03b_no_human.json` |
 | 4 | `src/04_mixtures.py` | synthetic benchmark of BIC/AIC/ICL/silhouette (Gaussian vs Student-t), GMM on real texts | `fig_k_selection_synthetic.png`, `fig_gmm_real.png` |
 | 5 | `src/05_nmf.py` | text-level NMF (control) and source × word NMF "dialects", consensus rank selection | `fig_nmf_*.png` |
 | 6 | `src/06_projections.py` | PCA / t-SNE / UMAP, trustworthiness, 2-D kNN | `fig_projections.png`, `fig_source_map.png` |

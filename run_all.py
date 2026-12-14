@@ -1,4 +1,4 @@
-"""Run the whole pipeline end to end:  python run_all.py   (about 3-4 h on a 4-core CPU, no GPU needed).
+"""Run the whole pipeline end to end:  python run_all.py   (about 3 h on a 4-core CPU, no GPU needed).
 
 Set the environment variable CODE_URL to the public repository URL to print it in the report."""
 import subprocess
@@ -11,7 +11,7 @@ from huggingface_hub import hf_hub_download
 for f in ['test.csv', 'test_ood_set_gpt.csv', 'test_ood_set_gpt_para.csv', 'README.md']:
     hf_hub_download('yaful/MAGE', f, repo_type='dataset', local_dir='data/raw')
 """
-STEPS = ["01_prepare_data.py", "02_features.py", "03_phylogeny.py", "04_mixtures.py", "05_nmf.py",
+STEPS = ["01_prepare_data.py", "02_features.py", "03_phylogeny.py", "03b_no_human.py", "04_mixtures.py", "05_nmf.py",
          "06_projections.py", "07_supervised.py", "08_robustness.py"]
 
 if __name__ == "__main__":

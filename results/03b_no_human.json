@@ -1,0 +1,16 @@
+{
+  "n_models": 27,
+  "n_perm": 2000,
+  "semantic": {
+    "coph_vs_truth_spearman": 0.5849852859057844,
+    "coph_perm_p": 0.0004997501249375312
+  },
+  "style": {
+    "coph_vs_truth_spearman": 0.4114701531330729,
+    "coph_perm_p": 0.0004997501249375312
+  },
+  "main": {
+    "coph_vs_truth_spearman": 0.12968072498707328,
+    "coph_perm_p": 0.05997001499250375
+  }
+}

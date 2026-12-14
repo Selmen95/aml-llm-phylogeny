@@ -18,7 +18,7 @@ import typst
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
-from common import GEN_NAMES, LINEAGE, ORDER  # noqa: E402
+from common import GEN_NAMES, LINEAGE, ORDER, PARAMS  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--code-url", default=None)
@@ -52,6 +52,7 @@ def sgn(x):
 d1, p3, m4, n5, j6, s7, r8 = (R("01_data_summary.json"), R("03_phylogeny.json"), R("04_mixtures.json"),
                               R("05_nmf.json"), R("06_projections.json"), R("07_supervised.json"),
                               R("08_robustness.json"))
+nh = R("03b_no_human.json")
 corpus = pd.read_parquet(ROOT / "data" / "processed" / "corpus.parquet")
 main = corpus[corpus["mode"].isin(["continuation", "human"])]
 sens = pd.DataFrame(p3["sensitivity"])
@@ -108,6 +109,11 @@ for tag, res in [("sem", sem), ("sty", sty), ("main", mainr)]:
 V.update(size_corr_sem=f2(sem["drivers"]["spearman_dist_vs_dlogsize"]),
          size_corr_within_sem=f2(sem["drivers"]["spearman_dist_vs_dlogsize_within_lineage"]))
 
+p_fmt = lambda p: f"{p:.4f}" if p < 0.001 else f"{p:.2f}"
+V.update(nh_rho_sem=f2(nh["semantic"]["coph_vs_truth_spearman"]), nh_p_sem=p_fmt(nh["semantic"]["coph_perm_p"]),
+         nh_rho_sty=f2(nh["style"]["coph_vs_truth_spearman"]), nh_p_sty=p_fmt(nh["style"]["coph_perm_p"]),
+         nh_rho_main=f2(nh["main"]["coph_vs_truth_spearman"]), nh_p_main=p_fmt(nh["main"]["coph_perm_p"]))
+
 # ---- supervised
 cv = pd.DataFrame(s7["cv"]).set_index(["features", "words"])
 lodo = pd.DataFrame(s7["lodo"])
@@ -127,8 +133,9 @@ syn = pd.DataFrame(m4["synthetic_summary"])
 ex = m4["synthetic_exact_rate"]
 raw, hc = m4["real"]["raw"], m4["real"]["human_centred"]
 agr_raw, agr_hc = pd.DataFrame(raw["agreement"]).set_index("k"), pd.DataFrame(hc["agreement"]).set_index("k")
-V.update(aic_gauss=pct(ex["AIC"]["gauss"]), bic_gauss=pct(ex["BIC"]["gauss"]), sil_t=pct(
-    syn[(syn.dist == "student_t3") & (syn.criterion == "silhouette") & (syn.sep == 4.0)]["exact"].iloc[0]),
+V.update(aic_gauss=pct(ex["AIC"]["gauss"]), bic_gauss=pct(ex["BIC"]["gauss"]), sil_t_all=pct(ex["silhouette"]["student_t3"]),
+    sil_t=pct(syn[(syn.dist == "student_t3") & (syn.criterion == "silhouette") & (syn.sep == 4.0)]["exact"].iloc[0]),
+    sil_t_max_sep=f"{syn['sep'].max():g}", aic_t_all=pct(ex["AIC"]["student_t3"]), bic_t_all=pct(ex["BIC"]["student_t3"]),
     aic_t_bias=f"{syn[(syn.dist == 'student_t3') & (syn.criterion == 'AIC')]['bias'].mean():.0f}",
     bic_t_bias=f"{syn[(syn.dist == 'student_t3') & (syn.criterion == 'BIC')]['bias'].mean():.1f}",
     k_bic_raw=str(raw["picked_k"]["BIC"]), k_bic_hc=str(hc["picked_k"]["BIC"]),
@@ -175,6 +182,7 @@ s4 = lambda x: f"{x:+.4f}"
 V.update(size_ols=s4(sz["OLS"]["slope"]), size_ols_ci=ci("OLS"), size_huber=s4(sz["Huber"]["slope"]),
          size_huber_ci=ci("Huber"), size_ts=s4(sz["Theil-Sen"]["slope"]), size_ts_ci=ci("Theil-Sen"),
          size_ransac=s4(sz["RANSAC"]["slope"]),
+         n_size=str(sum(v is not None for v in PARAMS.values())),
          n_ransac_out=f"{len(sz['RANSAC_outlier_models'])} model" + ("s" if len(sz["RANSAC_outlier_models"]) != 1 else ""),
          ransac_out=", ".join(f"`{m}`" for m in sz["RANSAC_outlier_models"]) or "none",
          within_opt=sgn(sz["within_lineage_ols_slopes"]["OPT"]), within_t5=sgn(sz["within_lineage_ols_slopes"]["T5"]),
@@ -254,7 +262,7 @@ header = r"""
   #text(size: 11.5pt)[Can unsupervised learning recover the genealogy of 27 LLMs?] \
   #v(0.5em)
   *Selmen Friakh* \
-  Advanced Machine Learning — MSc DSBA, CentraleSupélec, 2026–2027 — December 2026 \
+  Advanced Machine Learning, MSc DSBA, CentraleSupélec, 2026–2027, December 2026 \
   #v(0.2em)
   #text(size: 9.5pt)[Code and data pipeline: """ + code_line + r"""]
 ]
@@ -262,18 +270,19 @@ header = r"""
 #v(0.4em)
 #block(inset: (x: 1.2em))[
   #set text(size: 9.8pt)
-  *Abstract.* We ask whether the family tree of large language models can be read from their outputs alone.
-  Using <<n_main>> public texts from humans and 27 LLMs of 8 lineages (MAGE), we build human-centred per-model profiles
+  *Abstract.* Can the family tree of large language models be read from their outputs alone?
+  Using <<n_main>> public texts from humans and 27 LLMs of 8 lineages (MAGE), I build human-centred per-model profiles
   from sentence embeddings, a language-model "perplexity profile" and stylometry, and reconstruct trees by hierarchical
   clustering, evaluated against the known genealogy with permutation tests, bootstrap support and length controls.
-  Our pre-registered pipeline fails ($rho =$ <<rho_main>>), because perplexity features capture *machine-ness* rather
-  than *kinship*; embeddings ($rho =$ <<rho_sem>>), stylometry ($rho =$ <<rho_sty>>) and NMF "dialects"
-  ($rho =$ <<nmf_rho>>) recover a
-  significant part of the tree, even after correcting for analyst choices. The recovered kinship is mostly about
-  training data and alignment (an OPT/BLOOM/Pile clade; an RLHF clade `davinci-003`/`turbo`), it exists only at the
-  population level (mixture models on single texts find topics), and it matches a supervised upper bound. We also
-  document what failed, including detection transfer to GPT-4 and a size–detectability law that depends on the
-  regression estimator.
+  The main analysis, planned in advance, fails ($rho =$ <<rho_main>>): perplexity features capture how machine-like a
+  text is, not which family it comes from. Embeddings ($rho =$ <<rho_sem>>) and stylometry ($rho =$ <<rho_sty>>)
+  recover a significant part of the tree, even after correcting for the choice among 32 configurations, and the
+  scores are higher still without the human leaf (<<nh_rho_sem>> and <<nh_rho_sty>>). NMF "dialects" reach
+  $rho =$ <<nmf_rho>>, but with a rank chosen by hand that this correction does not cover. The recovered kinship is
+  mostly about training data and alignment (an OPT/BLOOM/Pile clade; an RLHF clade `davinci-003`/`turbo`), it exists
+  only at the population level (mixture models on single texts find topics), and it matches a supervised upper bound.
+  I also document what failed, including detection transfer to GPT-4 and a size–detectability law that depends on
+  the regression estimator.
 ]
 """
 
@@ -287,7 +296,8 @@ appendix = r"""
     <<sens_rows>>
   ),
   caption: [Sensitivity analysis: Spearman correlation between the cophenetic distances of the reconstructed tree and
-  the true genealogy, for every representation, text length and linkage (32 configurations). 95th percentile of the
+  the true genealogy (28 leaves, human included), for every representation, text length and linkage (32
+  configurations). 95th percentile of the
   selection-corrected null (max over the 32 configurations): <<max_null_q95>>.],
 ) <tab:sens>
 
@@ -309,7 +319,7 @@ appendix = r"""
   caption: [Tree from semantic embeddings (UPGMA, bootstrap support in %).])
 
 #figure(image("../figures/fig_tree_main.png", width: 80%),
-  caption: [Pre-registered tree (combined representation), shown for completeness.])
+  caption: [Tree of the main analysis planned in advance (combined representation), shown for completeness.])
 
 #figure(image("../figures/fig_tree_gpt4_style.png", width: 80%),
   caption: [Placement of unseen GPT-4 texts in the style tree.])

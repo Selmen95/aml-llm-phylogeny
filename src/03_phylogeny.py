@@ -1,6 +1,6 @@
 ﻿"""Step 3 - hierarchical clustering of the 28 sources ('phylogeny') + bootstrap support + GPT-4 placement.
 
-Pre-registered main configuration: combined representation, human-centred, UPGMA (average linkage).
+Main configuration, fixed in advance: combined representation, human-centred, UPGMA (average linkage).
 Everything else (other representations, linkages, 20-word texts) is reported as sensitivity analysis.
 """
 import itertools
@@ -258,7 +258,7 @@ def run_main(rep, tag, title):
             "leaf_order": [ORDER[i] for i in dendrogram(Z, no_plot=True)["leaves"]]}
 
 
-results["main"] = run_main("combined", "main", "Pre-registered: combined features, UPGMA\nnumbers = bootstrap support (%)")
+results["main"] = run_main("combined", "main", "Main analysis planned in advance: combined features, UPGMA\nnumbers = bootstrap support (%)")
 results["semantic"] = run_main("semantic", "semantic", "Semantic embeddings only, UPGMA\nnumbers = bootstrap support (%)")
 results["style"] = run_main("style", "style", "Stylometry only, UPGMA\nnumbers = bootstrap support (%)")
 save_json(results, "03_phylogeny.json")

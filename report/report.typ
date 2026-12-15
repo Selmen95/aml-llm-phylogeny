@@ -116,7 +116,7 @@ text to 100 words and keep texts with at least 20 words, and (ii) repeat every k
 
 *Final corpus.* A balanced sample (at most 60 texts per generator × domain cell, 150 human texts per domain, fixed
 seed) gives 15,157 texts for the main analyses (27 generators + human, 10 domains; 109 to 600 texts
-per source, the short-writing T5 models having the fewest).
+per generator, the short-writing T5 models having the fewest).
 
 *Ground-truth genealogy.* I encode @tab:models as a tree and define the distance between two sources as the depth
 of their last common ancestor: 1 = same sub-family (e.g. two FLAN-T5 sizes), 2 = same lineage (FLAN-T5 vs T0),
@@ -190,13 +190,13 @@ tree.
 *The a priori main analysis failed.* With the combined representation and UPGMA, the reconstructed tree agrees only
 weakly with the truth: cophenetic Spearman $rho = $ 0.13 (permutation $p$ = 0.098), although the raw
 distance matrix is significantly related to the genealogy (Mantel $rho = $ 0.21, $p$ = 0.015).
-Only LLaMA is monophyletic (bootstrap support 60 %). I report this result as it is.
+Only LLaMA is monophyletic (@fig:treemain, appendix; bootstrap support 60 %). I report this result as it is.
 
 *Diagnosis.* The sensitivity analysis (@tab:sens, appendix) shows that the LM-profile block alone carries almost no
 genealogical signal ($rho approx $ 0.12), while semantic embeddings ($rho = $ 0.45) and stylometry
 ($rho = $ 0.34) do. Looking at 32 configurations and keeping the best one is a garden of forking paths, so I
 computed a selection-corrected null: for every random relabelling of the leaves, take the maximum $rho$ over all 32
-configurations (95th percentile: 0.30). The semantic tree survives this correction
+configurations (95th percentile: 0.30). The semantic tree (@fig:treesem, appendix) survives this correction
 ($p_"corr"$ = 0.001), and so does the style tree ($p_"corr"$ = 0.023). Put differently, a model's
 nearest neighbour belongs to its own lineage in 72 % (semantic) and 60 % (style) of the 25 models
 with a relative in the panel, versus 20 % expected by chance.
@@ -234,9 +234,9 @@ agreement (style: 0.40) but is known to chain, so I do not use it for conclusion
 
 == RQ2: what carries the resemblance?
 
-Comparing pairs of models (@tab:drivers), sharing a *lineage* changes the style distance by -44 %, much
-more than sharing the *architecture* (-20 %) or the *tuning regime* (-12 %). In the semantic
-space the architecture effect is as large as the lineage effect (-33 % vs -24 %): the
+Comparing pairs of models (@tab:drivers), sharing a *lineage* changes the style distance by −44 %, much
+more than sharing the *architecture* (−20 %) or the *tuning regime* (−12 %). In the semantic
+space the architecture effect is as large as the lineage effect (−33 % vs −24 %): the
 encoder–decoder T5 family writes about different things (shorter, more generic continuations), which embeddings
 capture, whereas stylometry captures how models write. These effects are nested (pairs from the same lineage also
 share the architecture), so they are descriptive, not causal. Model size is almost irrelevant across lineages
@@ -246,9 +246,9 @@ share the architecture), so they are descriptive, not causal. Model size is almo
 #figure(
   table(columns: 4, align: (left, center, center, center), stroke: 0.4pt + gray, inset: 4pt,
     table.header([*Pairs of models sharing…*], [*Semantic*], [*Style*], [*Combined*]),
-    [the lineage], [-24 %], [-44 %], [-38 %],
-    [the architecture], [-33 %], [-20 %], [-9 %],
-    [the tuning regime (base / instruct)], [-16 %], [-12 %], [-6 %],
+    [the lineage], [−24 %], [−44 %], [−38 %],
+    [the architecture], [−33 %], [−20 %], [−9 %],
+    [the tuning regime (base / instruct)], [−16 %], [−12 %], [−6 %],
   ),
   caption: [Relative change of the mean profile distance for pairs of models sharing a property, compared with
   pairs that do not (negative = closer). Machine pairs only.],
@@ -271,7 +271,7 @@ equal weights diluted the genealogical signal, which explains why the analysis p
 *Synthetic benchmark first* (@fig:ksel). With well-specified Gaussian clusters, AIC recovers the true $K$ most often
 (exact in 67 % of runs vs 44 % for BIC), while BIC and ICL under-estimate $K$ when clusters
 overlap. With heavy-tailed Student-$t_3$ clusters the picture flips: AIC over-estimates $K$ by about 9
-components (it spends Gaussians to model the tails) and BIC/ICL by 1.6. The distribution-free silhouette
+components (it spends Gaussians to model the tails), BIC by 1.6 and ICL by 0.9. The distribution-free silhouette
 becomes the most reliable criterion there, but it is far from perfect: it is exact in 59 % of the
 Student-$t_3$ runs over all separations (AIC: 0 %, BIC: 11 %), and in 100 % only for the
 best-separated clusters (separation 4). The benchmark is small: 3 replicates for each of 3 values of
@@ -282,7 +282,7 @@ criterion is safe in general, and their disagreement is itself a sign of misspec
   caption: [Bias of four model-order criteria on synthetic mixtures with known $K$ (3, 6, 10; 3 replicates each,
   i.e. 9 runs per separation and distribution).]) <fig:ksel>
 
-*On real texts,* BIC and ICL select $K = $ 10 on the raw representation, exactly the number of *domains*.
+*On real texts* (@fig:gmm, appendix), BIC and ICL select $K = $ 10 on the raw representation, exactly the number of *domains*.
 The clusters' NMI with the domain (0.37) is an order of magnitude larger than with the lineage
 (0.03). After human-centring the criteria select $K = $ 8 and the domain NMI halves, but the
 clusters still do not follow the generators (lineage NMI ≤ 0.10 for every $K$). Individual texts are far
@@ -301,7 +301,7 @@ reader shown the raw t-SNE would see clusters; they are mostly topics.
 
 The text-level NMF (negative control) produces 10 components that are topics or genres (dominant-component NMI with
 the domain 0.29, with the lineage 0.05). The source-level NMF on the 1,430 domain-general
-tokens is far more informative (@fig:nmf). The consensus criterion is nearly flat (cophenetic coefficient > 0.98 for
+tokens is far more informative (@fig:nmf). The consensus criterion is nearly flat (@fig:nmfrank; cophenetic coefficient > 0.98 for
 every $K$; with only 28 rows the argmax assignments are stable for any $K$), so I chose the rank ($K = $ 6)
 by hand, looking at component stability as well. This is a weak point.
 
@@ -328,7 +328,7 @@ How much information is there at all? A supervised classifier with the combined 
 58 % (majority baseline 0.36), and separates humans from machines with AUC 0.92. Character
 n-grams, the classic authorship baseline, do worse (23 %, 50 %). Attribution generalises to
 unseen *domains* (leave-one-domain-out lineage accuracy 56 %, AUC 0.88), but degrades strongly on
-20-word texts (lineage 40 %). The CV confusion matrix (@fig:conf, appendix) is itself a phylogeny: models
+20-word texts (lineage 40~%). The CV confusion matrix (@fig:conf, appendix) is itself a phylogeny: models
 are mostly confused with their relatives (OPT sizes with each other, `davinci-003` with `turbo`), and a UPGMA tree on
 confusion rates reaches $rho = $ 0.44, *the same level as the unsupervised semantic tree* (0.45). With
 profiles, unsupervised learning extracts about as much genealogical information as a supervised model finds.
@@ -371,8 +371,8 @@ question "does scale make text more human?" is therefore ill-posed: lineage, tun
 0.48 with n-grams, 0.56 with embeddings, close to chance), and paraphrasing makes no
 difference because there is nothing left to lose (0.48 / 0.57). This failure cannot be
 attributed to GPT-4 alone: the set also comes from domains absent from training (CNN, PubMed, IMDb, DialogSum), so
-"new model" and "new domains" are confounded. The profile-based placement is more informative than the detector. In
-the style space, the closest sources to GPT-4's profile are human text and then, in order, `text-davinci-003`, `gpt-3.5-turbo`, `text-davinci-002`, `flan-t5-base`, its
+"new model" and "new domains" are confounded. The profile-based placement is more informative than the detector (@fig:gpt4). In
+the style space, the closest sources to GPT-4's profile are human text and then, in order, `text-davinci-003`, `gpt-3.5-turbo`, `text-davinci-002`, its
 OpenAI ancestors, even though GPT-4, its domains and its prompts were never seen. In the semantic space the nearest
 machine is again `text-davinci-003`. With the combined representation the placement fails (nearest: FLAN-T5-large),
 another sign that the LM block is domain-sensitive. Paraphrasing has no consistent effect on the placement: it
@@ -390,7 +390,7 @@ this data.
   signal only exists at the population level.
 + *Text-level NMF*: finds topics and genres (domain NMI 0.29 vs lineage 0.05).
 + *Consensus-based NMF rank selection*: almost flat with 28 rows; the rank remains a judgement call.
-+ *Strict monophyly*: only LLaMA is ever a perfect clade; GPT-J/NeoX and BLOOM always fall inside OPT. With my
++ *Strict monophyly*: only LLaMA is regularly a perfect clade (GPT-3.x is one in just 1 of the 32 configurations); GPT-J/NeoX and BLOOM always fall inside OPT. With my
   definition of "lineage" this counts as an error, but the training-data explanation suggests that the ground truth
   itself is debatable: LLM kinship has several dimensions (weights, data, alignment).
 + *Transfer of a detector to GPT-4 texts from new domains*: at chance, with model and domain shift confounded.
@@ -457,16 +457,16 @@ topic long before it is fooled by the models themselves.
   and the K selected by each criterion.]) <fig:gmm>
 
 #figure(image("../figures/fig_nmf_rank.png", width: 60%),
-  caption: [NMF rank selection: consensus cophenetic coefficient, component stability and reconstruction error.])
+  caption: [NMF rank selection: consensus cophenetic coefficient, component stability and reconstruction error.]) <fig:nmfrank>
 
 #figure(image("../figures/fig_tree_semantic.png", width: 80%),
-  caption: [Tree from semantic embeddings (UPGMA, bootstrap support in %).])
+  caption: [Tree from semantic embeddings (UPGMA, bootstrap support in %).]) <fig:treesem>
 
 #figure(image("../figures/fig_tree_main.png", width: 80%),
-  caption: [Tree of the main analysis planned in advance (combined representation), shown for completeness.])
+  caption: [Tree of the main analysis planned in advance (combined representation), shown for completeness.]) <fig:treemain>
 
 #figure(image("../figures/fig_tree_gpt4_style.png", width: 80%),
-  caption: [Placement of unseen GPT-4 texts in the style tree.])
+  caption: [Placement of unseen GPT-4 texts in the style tree.]) <fig:gpt4>
 
 *Reproducibility.* All results come from `python run_all.py` (CPU only, about 3 h on a 4-core laptop; seeds fixed in
 `src/common.py`). Data: MAGE test split and OOD sets (Apache-2.0), downloaded from Hugging Face by the script.

@@ -5,13 +5,13 @@
 *The a priori main analysis failed.* With the combined representation and UPGMA, the reconstructed tree agrees only
 weakly with the truth: cophenetic Spearman $rho = $ <<rho_main>> (permutation $p$ <<p_main>>), although the raw
 distance matrix is significantly related to the genealogy (Mantel $rho = $ <<mantel_main>>, $p$ <<mantel_p_main>>).
-Only LLaMA is monophyletic (bootstrap support <<sup_llama_main>> %). I report this result as it is.
+Only LLaMA is monophyletic (@fig:treemain, appendix; bootstrap support <<sup_llama_main>> %). I report this result as it is.
 
 *Diagnosis.* The sensitivity analysis (@tab:sens, appendix) shows that the LM-profile block alone carries almost no
 genealogical signal ($rho approx $ <<rho_lm>>), while semantic embeddings ($rho = $ <<rho_sem>>) and stylometry
 ($rho = $ <<rho_sty>>) do. Looking at 32 configurations and keeping the best one is a garden of forking paths, so I
 computed a selection-corrected null: for every random relabelling of the leaves, take the maximum $rho$ over all 32
-configurations (95th percentile: <<max_null_q95>>). The semantic tree survives this correction
+configurations (95th percentile: <<max_null_q95>>). The semantic tree (@fig:treesem, appendix) survives this correction
 ($p_"corr"$ <<p_sem_corr>>), and so does the style tree ($p_"corr"$ <<p_sty_corr>>). Put differently, a model's
 nearest neighbour belongs to its own lineage in <<nn_sem>> % (semantic) and <<nn_sty>> % (style) of the 25 models
 with a relative in the panel, versus <<nn_chance>> % expected by chance.
@@ -86,7 +86,7 @@ equal weights diluted the genealogical signal, which explains why the analysis p
 *Synthetic benchmark first* (@fig:ksel). With well-specified Gaussian clusters, AIC recovers the true $K$ most often
 (exact in <<aic_gauss>> % of runs vs <<bic_gauss>> % for BIC), while BIC and ICL under-estimate $K$ when clusters
 overlap. With heavy-tailed Student-$t_3$ clusters the picture flips: AIC over-estimates $K$ by about <<aic_t_bias>>
-components (it spends Gaussians to model the tails) and BIC/ICL by <<bic_t_bias>>. The distribution-free silhouette
+components (it spends Gaussians to model the tails), BIC by <<bic_t_bias>> and ICL by <<icl_t_bias>>. The distribution-free silhouette
 becomes the most reliable criterion there, but it is far from perfect: it is exact in <<sil_t_all>> % of the
 Student-$t_3$ runs over all separations (AIC: <<aic_t_all>> %, BIC: <<bic_t_all>> %), and in <<sil_t>> % only for the
 best-separated clusters (separation <<sil_t_max_sep>>). The benchmark is small: 3 replicates for each of 3 values of
@@ -97,7 +97,7 @@ criterion is safe in general, and their disagreement is itself a sign of misspec
   caption: [Bias of four model-order criteria on synthetic mixtures with known $K$ (3, 6, 10; 3 replicates each,
   i.e. 9 runs per separation and distribution).]) <fig:ksel>
 
-*On real texts,* BIC and ICL select $K = $ <<k_bic_raw>> on the raw representation, exactly the number of *domains*.
+*On real texts* (@fig:gmm, appendix), BIC and ICL select $K = $ <<k_bic_raw>> on the raw representation, exactly the number of *domains*.
 The clusters' NMI with the domain (<<nmi_dom_raw>>) is an order of magnitude larger than with the lineage
 (<<nmi_lin_raw>>). After human-centring the criteria select $K = $ <<k_bic_hc>> and the domain NMI halves, but the
 clusters still do not follow the generators (lineage NMI ≤ <<nmi_lin_max>> for every $K$). Individual texts are far
@@ -116,7 +116,7 @@ reader shown the raw t-SNE would see clusters; they are mostly topics.
 
 The text-level NMF (negative control) produces 10 components that are topics or genres (dominant-component NMI with
 the domain <<nmf1_dom>>, with the lineage <<nmf1_lin>>). The source-level NMF on the <<nmf_vocab>> domain-general
-tokens is far more informative (@fig:nmf). The consensus criterion is nearly flat (cophenetic coefficient > 0.98 for
+tokens is far more informative (@fig:nmf). The consensus criterion is nearly flat (@fig:nmfrank; cophenetic coefficient > 0.98 for
 every $K$; with only 28 rows the argmax assignments are stable for any $K$), so I chose the rank ($K = $ <<nmf_k>>)
 by hand, looking at component stability as well. This is a weak point.
 
@@ -143,7 +143,7 @@ How much information is there at all? A supervised classifier with the combined 
 <<acc_lin>> % (majority baseline <<maj_lin>>), and separates humans from machines with AUC <<auc_comb>>. Character
 n-grams, the classic authorship baseline, do worse (<<acc_src_char>> %, <<acc_lin_char>> %). Attribution generalises to
 unseen *domains* (leave-one-domain-out lineage accuracy <<lodo_lin>> %, AUC <<lodo_auc>>), but degrades strongly on
-20-word texts (lineage <<acc_lin_s20>> %). The CV confusion matrix (@fig:conf, appendix) is itself a phylogeny: models
+20-word texts (lineage <<acc_lin_s20>>~%). The CV confusion matrix (@fig:conf, appendix) is itself a phylogeny: models
 are mostly confused with their relatives (OPT sizes with each other, `davinci-003` with `turbo`), and a UPGMA tree on
 confusion rates reaches $rho = $ <<rho_conf>>, *the same level as the unsupervised semantic tree* (<<rho_sem>>). With
 profiles, unsupervised learning extracts about as much genealogical information as a supervised model finds.

@@ -103,9 +103,9 @@ V.update(rho_main=f2(mainr["coph_vs_truth_spearman"]), p_main=pv(mainr["coph_per
          rho_sty_single=f2(sens_rho("style", 100, "single")))
 for tag, res in [("sem", sem), ("sty", sty), ("main", mainr)]:
     dr = res["drivers"]
-    V[f"drv_lin_{tag}"] = f"{100 * (dr['same_lineage']['ratio'] - 1):+.0f}"
-    V[f"drv_arch_{tag}"] = f"{100 * (dr['same_arch']['ratio'] - 1):+.0f}"
-    V[f"drv_tun_{tag}"] = f"{100 * (dr['same_tuning']['ratio'] - 1):+.0f}"
+    V[f"drv_lin_{tag}"] = f"{100 * (dr['same_lineage']['ratio'] - 1):+.0f}".replace("-", "−")
+    V[f"drv_arch_{tag}"] = f"{100 * (dr['same_arch']['ratio'] - 1):+.0f}".replace("-", "−")
+    V[f"drv_tun_{tag}"] = f"{100 * (dr['same_tuning']['ratio'] - 1):+.0f}".replace("-", "−")
 V.update(size_corr_sem=f2(sem["drivers"]["spearman_dist_vs_dlogsize"]),
          size_corr_within_sem=f2(sem["drivers"]["spearman_dist_vs_dlogsize_within_lineage"]))
 
@@ -138,6 +138,7 @@ V.update(aic_gauss=pct(ex["AIC"]["gauss"]), bic_gauss=pct(ex["BIC"]["gauss"]), s
     sil_t_max_sep=f"{syn['sep'].max():g}", aic_t_all=pct(ex["AIC"]["student_t3"]), bic_t_all=pct(ex["BIC"]["student_t3"]),
     aic_t_bias=f"{syn[(syn.dist == 'student_t3') & (syn.criterion == 'AIC')]['bias'].mean():.0f}",
     bic_t_bias=f"{syn[(syn.dist == 'student_t3') & (syn.criterion == 'BIC')]['bias'].mean():.1f}",
+    icl_t_bias=f"{syn[(syn.dist == 'student_t3') & (syn.criterion == 'ICL')]['bias'].mean():.1f}",
     k_bic_raw=str(raw["picked_k"]["BIC"]), k_bic_hc=str(hc["picked_k"]["BIC"]),
     nmi_dom_raw=f2(agr_raw.loc[raw["picked_k"]["BIC"], "NMI_domain"]),
     nmi_lin_raw=f2(agr_raw.loc[raw["picked_k"]["BIC"], "NMI_lineage"]),
@@ -208,7 +209,7 @@ ood = r8["ood_detection"]
 pl_sty, pl_sem, pl_main = sty["gpt4_placement"], sem["gpt4_placement"], mainr["gpt4_placement"]
 V.update(ood_gpt4_char=f2(ood["GPT-4 original"]["auc_char"]), ood_gpt4_sem=f2(ood["GPT-4 original"]["auc_semantic"]),
          ood_para_char=f2(ood["GPT-4 paraphrased"]["auc_char"]), ood_para_sem=f2(ood["GPT-4 paraphrased"]["auc_semantic"]),
-         gpt4_style_nn=", ".join(f"`{n}`" for n, _ in pl_sty["gpt4"]["nearest"] if n != "human")[:200],
+         gpt4_style_nn=", ".join([f"`{n}`" for n, _ in pl_sty["gpt4"]["nearest"] if n != "human"][:3]),
          gpt4_dist_comb=f2(pl_main["gpt4"]["dist_to_human"]), para_dist_comb=f2(pl_main["gpt4_para"]["dist_to_human"]),
          gpt4_dist_sem=f3(pl_sem["gpt4"]["dist_to_human"]), para_dist_sem=f3(pl_sem["gpt4_para"]["dist_to_human"]))
 
@@ -313,16 +314,16 @@ appendix = r"""
   and the K selected by each criterion.]) <fig:gmm>
 
 #figure(image("../figures/fig_nmf_rank.png", width: 60%),
-  caption: [NMF rank selection: consensus cophenetic coefficient, component stability and reconstruction error.])
+  caption: [NMF rank selection: consensus cophenetic coefficient, component stability and reconstruction error.]) <fig:nmfrank>
 
 #figure(image("../figures/fig_tree_semantic.png", width: 80%),
-  caption: [Tree from semantic embeddings (UPGMA, bootstrap support in %).])
+  caption: [Tree from semantic embeddings (UPGMA, bootstrap support in %).]) <fig:treesem>
 
 #figure(image("../figures/fig_tree_main.png", width: 80%),
-  caption: [Tree of the main analysis planned in advance (combined representation), shown for completeness.])
+  caption: [Tree of the main analysis planned in advance (combined representation), shown for completeness.]) <fig:treemain>
 
 #figure(image("../figures/fig_tree_gpt4_style.png", width: 80%),
-  caption: [Placement of unseen GPT-4 texts in the style tree.])
+  caption: [Placement of unseen GPT-4 texts in the style tree.]) <fig:gpt4>
 
 *Reproducibility.* All results come from `python run_all.py` (CPU only, about 3 h on a 4-core laptop; seeds fixed in
 `src/common.py`). Data: MAGE test split and OOD sets (Apache-2.0), downloaded from Hugging Face by the script.

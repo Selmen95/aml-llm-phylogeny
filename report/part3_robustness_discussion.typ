@@ -36,7 +36,7 @@ question "does scale make text more human?" is therefore ill-posed: lineage, tun
 <<ood_gpt4_char>> with n-grams, <<ood_gpt4_sem>> with embeddings, close to chance), and paraphrasing makes no
 difference because there is nothing left to lose (<<ood_para_char>> / <<ood_para_sem>>). This failure cannot be
 attributed to GPT-4 alone: the set also comes from domains absent from training (CNN, PubMed, IMDb, DialogSum), so
-"new model" and "new domains" are confounded. The profile-based placement is more informative than the detector. In
+"new model" and "new domains" are confounded. The profile-based placement is more informative than the detector (@fig:gpt4). In
 the style space, the closest sources to GPT-4's profile are human text and then, in order, <<gpt4_style_nn>>, its
 OpenAI ancestors, even though GPT-4, its domains and its prompts were never seen. In the semantic space the nearest
 machine is again `text-davinci-003`. With the combined representation the placement fails (nearest: FLAN-T5-large),
@@ -55,7 +55,7 @@ this data.
   signal only exists at the population level.
 + *Text-level NMF*: finds topics and genres (domain NMI <<nmf1_dom>> vs lineage <<nmf1_lin>>).
 + *Consensus-based NMF rank selection*: almost flat with 28 rows; the rank remains a judgement call.
-+ *Strict monophyly*: only LLaMA is ever a perfect clade; GPT-J/NeoX and BLOOM always fall inside OPT. With my
++ *Strict monophyly*: only LLaMA is regularly a perfect clade (GPT-3.x is one in just 1 of the 32 configurations); GPT-J/NeoX and BLOOM always fall inside OPT. With my
   definition of "lineage" this counts as an error, but the training-data explanation suggests that the ground truth
   itself is debatable: LLM kinship has several dimensions (weights, data, alignment).
 + *Transfer of a detector to GPT-4 texts from new domains*: at chance, with model and domain shift confounded.

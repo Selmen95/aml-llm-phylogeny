@@ -65,7 +65,7 @@ text to 100 words and keep texts with at least 20 words, and (ii) repeat every k
 
 *Final corpus.* A balanced sample (at most 60 texts per generator × domain cell, 150 human texts per domain, fixed
 seed) gives <<n_main>> texts for the main analyses (27 generators + human, 10 domains; <<min_per_source>> to 600 texts
-per source, the short-writing T5 models having the fewest).
+per generator, the short-writing T5 models having the fewest).
 
 *Ground-truth genealogy.* I encode @tab:models as a tree and define the distance between two sources as the depth
 of their last common ancestor: 1 = same sub-family (e.g. two FLAN-T5 sizes), 2 = same lineage (FLAN-T5 vs T0),

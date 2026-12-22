@@ -62,8 +62,3 @@ python report/build_report.py --code-url https://github.com/<user>/aml-llm-phylo
 
 Shared code: `src/common.py` (constants, ground-truth genealogy) and `src/textfeat.py` (stylometric features,
 human-centring, profiles).
-
-## Declaration of AI use
-
-An AI assistant (Claude, Anthropic) was used for research (methods and code), analysis of the results and writing
-of the report, as declared at the top of the report.

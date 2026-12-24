@@ -9,3 +9,4 @@ data/processed/FEATURES_DONE
 .ipynb_checkpoints/
 rebuild/
 .reportdeps/
+!data/processed/corpus.parquet

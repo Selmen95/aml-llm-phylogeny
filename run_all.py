@@ -1,6 +1,8 @@
-"""Run the whole pipeline end to end:  python run_all.py   (about 3 h on a 4-core CPU, no GPU needed).
+"""Run the original analysis scripts with python run_all.py.
 
-Set the environment variable CODE_URL to the public repository URL to print it in the report."""
+Use a separate checkout because these scripts write to the archived data,
+results and figures directories. The LaTeX report is distributed as a PDF.
+"""
 import subprocess
 import sys
 from pathlib import Path
@@ -20,4 +22,3 @@ if __name__ == "__main__":
     for s in STEPS:
         print(f"=== {s}", flush=True)
         subprocess.run([sys.executable, str(HERE / "src" / s)], cwd=HERE / "src", check=True)
-    subprocess.run([sys.executable, str(HERE / "report" / "build_report.py")], cwd=HERE, check=True)

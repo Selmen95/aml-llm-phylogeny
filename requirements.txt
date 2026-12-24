@@ -1,3 +1,5 @@
+# Full rebuild environment (inherited pins, installation unverified).
+# Offline audit uses the standard library in a Python notebook kernel.
 numpy==2.5.5
 pandas==3.1.2
 pyarrow==26.0.1
@@ -9,5 +11,6 @@ huggingface_hub==2.7.0
 sentence-transformers==6.3.0
 transformers==5.27.1
 torch==2.15.0
-typst==0.15.2
 tqdm==4.70.1
+jupyterlab>=4,<5
+ipykernel>=6

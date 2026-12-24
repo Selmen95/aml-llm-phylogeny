@@ -5,3 +5,6 @@ data/processed/*.npy
 data/processed/*.parquet
 data/processed/FEATURES_DONE
 *.log
+.ipynb_checkpoints/
+rebuild/
+.reportdeps/

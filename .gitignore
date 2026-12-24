@@ -2,6 +2,7 @@
 __pycache__/
 data/raw/
 data/processed/*.npy
+!data/processed/cv_labels.npy
 data/processed/*.parquet
 data/processed/FEATURES_DONE
 *.log

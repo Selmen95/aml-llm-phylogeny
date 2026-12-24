@@ -1,0 +1,79 @@
+% Page design and typography. Sizes in bp follow the original PDF.
+\usepackage[T1]{fontenc}
+\usepackage[serif]{libertinus-type1}
+\usepackage{helvet,amsmath,microtype}
+% Scale extension symbols at the fractional point sizes used in this layout.
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[a4paper,hmargin=21mm,top=21mm,bottom=20mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{bodyink}{HTML}{18252E}
+\definecolor{teal}{HTML}{006962}
+\definecolor{rust}{HTML}{A44822}
+\definecolor{slate}{HTML}{44596B}
+\definecolor{light}{HTML}{D2DEE1}
+\definecolor{panel}{HTML}{EDF5F4}
+\definecolor{warm}{HTML}{F7EEE8}
+\definecolor{cool}{HTML}{EFF4F5}
+\definecolor{tablehead}{HTML}{DCE9EC}
+\definecolor{stripe}{HTML}{F0F5F6}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=bodyink,
+  pdftitle={Do related language models write alike?},pdfauthor={Selmen Friakh}}
+\urlstyle{same}
+\newcommand{\sizebp}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\lead}[1]{\textcolor{ink}{\textbf{#1}}}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.85bp}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\runningtitle}{\ifcase\value{page}\or MSc DSBA\or STUDY DESIGN\or
+ MAIN RESULTS\or SENSITIVITY\or DISCUSSION\fi}
+\AddToHook{shipout/foreground}{%
+  \sffamily\color{slate}\sizebp{8.7}{11}%
+  \put(21mm,-28bp){\makebox[\textwidth][l]{\bfseries
+    \textls[69]{ADVANCED MACHINE LEARNING}\hfill\textls[69]{\runningtitle}}}%
+  \put(21mm,-42bp){\color{teal}\rule{\textwidth}{0.7bp}}%
+  \put(21mm,-802.45bp){\color{light}\rule{\textwidth}{0.5bp}}%
+  \put(21mm,-821.6bp){\sizebp{9}{11}\makebox[\textwidth][l]{Selmen Friakh\hfill
+    Family resemblance in language model outputs\hfill
+    \lead{\thepage\ / \pageref*{endofreport}}}}%
+}
+\newcommand{\chaptertitle}[1]{%
+  \clearpage\pdfbookmark[0]{#1}{pageheading\thepage}%
+  {\sffamily\bfseries\color{ink}\sizebp{18}{21}\textls[-16]{#1}\par}%
+}
+\newcommand{\topic}[1]{%
+  \par\addvspace{6.5bp}\noindent
+  {\sffamily\bfseries\color{teal}\sizebp{12.3}{14.4}#1}\par
+  \nobreak\vspace{-1.8bp}%
+}
+\newcommand{\reportcaption}[2]{%
+  \par\nobreak\refstepcounter{#1}\begingroup\sffamily\sizebp{9.5}{11.1}\color{slate}%
+  \raggedright\textcolor{teal}{\textbf{\csname #1name\endcsname~\csname the#1\endcsname}}\hspace{6bp}#2\par\endgroup
+}
+\newcommand{\abstractpanel}[1]{%
+  \par\vspace{7.5bp}\nointerlineskip
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \hbox{\kern-1.2bp{\color{teal}\vrule width 2.4bp}\colorbox{panel}{\hspace{10.8bp}\begin{minipage}{\dimexpr\linewidth-24bp}
+    \vspace*{9bp}\sizebp{11}{14.52}#1\par\vspace*{10bp}
+  \end{minipage}\hspace{12bp}}}%
+  \endgroup\vspace{4.6bp}
+}
+\newcommand{\rulednote}[4]{%
+  \par\vspace{9bp}{\color{#1}\hrule height 0.6bp}\vspace{2bp}%
+  {\sizebp{#2}{#3}#4\par}%
+}
+% Bibliography labels link back to each work's citation in the text.
+\renewenvironment{thebibliography}[1]{%
+  \vspace{2bp}\topic{References}%
+  \sizebp{9.6}{11.02}\raggedright
+  \hypersetup{linkcolor=bodyink}%
+  \begin{list}{\hyperlink{cite-\workkey}{[\arabic{enumiv}]}}{\usecounter{enumiv}\setlength{\leftmargin}{17.6bp}%
+    \setlength{\labelwidth}{11bp}\setlength{\labelsep}{6.6bp}%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}%
+    \setlength{\itemsep}{0pt}}%
+}{\end{list}}
+\newcommand{\sourcecite}[1]{\hypertarget{cite-#1}{}\cite{#1}}
+\newcommand{\work}[1]{\def\workkey{#1}\bibitem{#1}}

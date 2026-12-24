@@ -1,0 +1,34 @@
+% Columns within each length group follow the linkage order below.
+\begingroup
+\sffamily\sizebp{9.6}{11.4}\color{ink}\setlength{\fboxsep}{0pt}
+\definecolor{tileA}{HTML}{EFF3F5}
+\definecolor{tileB}{HTML}{D1DFE4}
+\definecolor{tileC}{HTML}{15736E}
+\definecolor{tileD}{HTML}{08595A}
+\newlength{\tilewidth}
+\setlength{\tilewidth}{\dimexpr(\linewidth-103bp)/8}
+\newcommand{\grouphead}[1]{\colorbox{ink}{\makebox[\dimexpr4\tilewidth+6bp]{%
+  \rule[-4bp]{0pt}{14.86bp}\color{white}\bfseries #1}}}
+\newcommand{\linkages}{\makebox[\tilewidth]{Average}\hskip2bp
+  \makebox[\tilewidth]{Complete}\hskip2bp
+  \makebox[\tilewidth]{Ward}\hskip2bp\makebox[\tilewidth]{Single}}
+\newcommand{\tile}[1]{%
+  \ifdim#1pt<0.20pt \def\tone{tileA}%
+  \else\ifdim#1pt>0.297pt
+    \ifdim#1pt<0.45pt \def\tone{tileC}\else\def\tone{tileD}\fi
+  \else\def\tone{tileB}\fi\fi
+  \colorbox{\tone}{\makebox[\tilewidth]{\rule[-5bp]{0pt}{16.86bp}%
+    \ifdim#1pt>0.297pt\color{white}\bfseries\fi #1}}}
+\newcommand{\scores}[9]{%
+  \vskip2bp
+  \hbox{\makebox[79bp][l]{\textbf{#1}}%
+    \tile{#2}\hskip2bp\tile{#3}\hskip2bp\tile{#4}\hskip2bp\tile{#5}\hskip12bp
+    \tile{#6}\hskip2bp\tile{#7}\hskip2bp\tile{#8}\hskip2bp\tile{#9}}}
+\offinterlineskip
+\hbox{\hskip79bp\grouphead{Up to 100 words}\hskip12bp\grouphead{Exactly 20 words}}
+\hbox{\rule[-3bp]{0pt}{14.86bp}\makebox[79bp][l]{Linkage}\linkages\hskip12bp\linkages}
+\scores{Combined}  {0.128}{0.118}{0.215}{0.319} {0.111}{0.182}{0.201}{0.340}
+\scores{LM only}   {0.123}{0.117}{0.188}{0.290} {0.097}{0.084}{0.208}{0.256}
+\scores{Embeddings}{0.454}{0.343}{0.407}{0.518} {0.505}{0.482}{0.363}{0.491}
+\scores{Stylometry}{0.339}{0.330}{0.347}{0.400} {0.389}{0.300}{0.414}{0.544}
+\endgroup

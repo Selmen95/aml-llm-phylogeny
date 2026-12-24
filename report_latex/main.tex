@@ -1,0 +1,150 @@
+% Compile with pdfLaTeX and BibTeX.
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\input{layout}
+
+\begin{document}
+\color{bodyink}\sizebp{11}{14.4}
+\setlength{\abovedisplayskip}{8bp}
+\setlength{\belowdisplayskip}{8bp}
+\setlength{\abovedisplayshortskip}{8bp}
+\setlength{\belowdisplayshortskip}{8bp}
+
+\pdfbookmark[0]{Do related language models write alike?}{title}
+{\sffamily\color{ink}
+  {\sizebp{23}{27}\bfseries\textls[-24]{Do related language models write alike?}\par}
+  \vspace{17.6bp}
+  \textbf{Selmen Friakh}\quad\textperiodcentered\quad MSc Data Sciences and Business Analytics\\
+  {\sizebp{10}{14.4}\color{slate}CentraleSupélec and ESSEC Business School\hfill December 2026}\par
+  \vspace{3.75bp}
+  {\sizebp{9.8}{14.4}\textbf{Public code}\hspace{7.5bp}%
+    \url{https://github.com/Selmen95/aml-llm-phylogeny}\par}
+}
+
+\abstractpanel{\lead{Abstract.} I use 15,157 passages from the MAGE benchmark to test whether linguistic similarity tracks family membership. I cluster text profiles of 27 large language models (LLMs) and a human reference, withholding the family taxonomy until evaluation. The primary tree combines sentence embeddings, style and token predictability. Its agreement with the taxonomy is weak (Spearman $\rho = 0.128$, adjusted $p = 0.423$). Scaling aims to balance the blocks across passages, yet predictability accounts for 91.28\% of pooled squared distance between model profiles. Embeddings alone ($\rho = 0.454$) and style alone ($\rho = 0.339$) both show agreement after correction for 32 configurations. Yet even stable branches mix families. Average writing behaviour carries a partial family signal, but textual similarity cannot establish descent.}
+
+\topic{What can a model's writing reveal?}
+A news opening constrains what comes next. Two models may both mention an election because the prompt almost demands it. If the same models also resemble each other when answering questions and writing reviews, their similarity becomes more informative. Such comparisons could help characterise systems whose training histories are only partly visible.
+
+A model family offers a natural test. Related releases may share architecture, training material or an initial set of weights. The challenge is to distinguish a resemblance that persists across contexts from one induced by the benchmark.
+
+PhyloLM~\sourcecite{phylolm} builds trees from output similarities. Here the question is how much the answer depends on \emph{what counts as similar}. \lead{Do models that are closer in a family taxonomy also merge earlier in a tree built from their writing?} The source of each passage is known and used to construct averages. The family label plays no part in constructing them.
+
+\topic{A sample designed around shared prompts}
+MAGE~\sourcecite{mage} supplies human writing and model continuations across ten domains, from news to reviews. The seven families are OPT (9 models), T5 (7), LLaMA (4), GPT-3.x (3), GPT-J/NeoX (2), BLOOM and GLM (one each). Human texts form a single reference source. Only continuations and human texts enter the main comparison.
+
+\lead{Removing copied openings.} Of 3,000 continuations sampled outside the scientific writing subset, 1,606 matched a human text by domain and first 20 words. The median shared opening was 30 words. I therefore discard the first 30 words of every human and generated passage in the main sample. The check cannot guarantee a clean boundary for unmatched texts. Even with the opening removed, the prompt can shape the rest of the passage.
+
+\lead{Balancing coverage.} Among texts of at least 50 words, I sample with a fixed seed, taking up to 60 continuations per model and domain and 150 human texts per domain. After trimming, 20 to 100 words remain. The analysis covers \textbf{15,157 texts}, including 13,722 continuations (109 to 600 per model) and 1,435 human passages. Other prompt types are excluded.
+
+\rulednote{light}{9.6}{10.56}{\color{slate}\lead{Sample size.} I counted the passages directly in corpus.parquet. Of the 17,380 rows, 2,223 use other prompt types. The source labels of the 15,157 retained passages match cv\_labels.npy in row order.}
+
+\chaptertitle{From passages to a test of family resemblance}
+\topic{Why combine three descriptions of a passage?}
+Related models might make similar choices at different levels. They might develop a prompt in the same direction, favour similar turns of phrase or choose equally predictable words. Combining these signals should help if each captures a different aspect of the family distinction.
+
+\lead{Semantic content.} The sentence encoder all-MiniLM-L6-v2 maps each passage to a normalised 384-dimensional embedding~\sourcecite{sbert}. It can also encode topic and style.
+
+\lead{Token predictability (LM).} Eight statistics from DistilGPT2 include mean log probability, predictive entropy and the rank of the observed token. They measure how predictable the writing is to a common external model. Both models process at most 160 tokens.
+
+\lead{Stylometry.} The 160 surface features comprise 143 function-word rates, 11 punctuation rates and six measures of length, vocabulary diversity, capitalisation and digits.
+
+\topic{Giving each domain equal weight}
+For coordinate $j$ in block $b$ of dimension $p_b$, let $\mu_j$ and $\sigma_j$ be the mean and standard deviation across texts. Standardise each nonconstant coordinate and divide by the square root of the block width. For source $s$, average the resulting vectors within each observed domain $d\in D_s$ and subtract the corresponding human mean (source $H$).
+\[
+ z_{ij}=\frac{x_{ij}-\mu_j}{\sigma_j\sqrt{p_b}}, \quad
+ m_s=\frac{1}{|D_s|}\sum_{d\in D_s}(\overline{z}_{sd}-\overline{z}_{Hd}).
+\]
+The primary profile concatenates the three blocks. Scaling gives each block unit total variance across texts when all coordinates vary. Averaging prevents a well-sampled domain from dominating a profile. Humans sit at the origin. For two models with identical domain coverage the human means cancel in their difference. Unequal coverage can still confound the comparison.
+
+\topic{What the tree must predict}
+Starting with one group per source, average linkage (UPGMA) merges the two groups with the smallest mean Euclidean distance. The height of the merge is
+\[
+ h(A,B)=\frac{1}{|A|\,|B|}
+ \sum_{a\in A}\sum_{b\in B}\lVert m_a-m_b\rVert_2\,.
+\]
+Let $C_{ab}$ be the height at which sources $a$ and $b$ first join. For distinct models the taxonomy assigns $T_{ab} = 1$ within a subfamily, 2 between subfamilies of one family (such as FLAN-T5 and T0), 3 between families of one architecture class and 4 across architectures. Human--model pairs receive 5. The score $\rho$ is Spearman's correlation of $C$ and $T$ over 378 unordered pairs, with midranks for ties.
+
+\topic{Testing the whole search}
+Pairs share sources. The one-sided test therefore permutes source labels together across rows and columns of $T$, keeping each tree fixed. Each of 2,000 permutations applies to all 32 combinations of representation (each block alone or all three), length (100-word cap or exactly 20) and linkage (average, complete, Ward or single). For observed score $r$ the adjusted tail probability is
+\[
+ p_{\mathrm{adj}}(r)=
+ \frac{1+\sum_{i=1}^{2000}\mathbf{1}\{\max_c \rho_c^{(i)}\geq r\}}{2001}\,.
+\]
+Here $\rho_c^{(i)}$ is the score of configuration $c$ under permutation $i$. The raw test uses the specified tree alone. Both tests assume exchangeable labels. The maximum covers only this grid. The project identifies the combined average-linkage tree as primary, with no dated preregistration.
+
+\chaptertitle{Why the combined tree fell short}
+The primary tree gives $\rho = 0.128$. At the 5\% level, the test fails to reject random labelling ($p = 0.0985$ before selection, $p_{\mathrm{adj}} = 0.4228$ after). Both the semantic and stylometric trees show significant agreement after adjustment. The tests compare each tree to random labels. They do not test differences between trees.
+
+\par\vspace{10bp}\nointerlineskip
+\vbox{\input{tables/agreement}}
+\reportcaption{table}{Agreement at the 100-word cap. Tree scores use average linkage on 28 sources. The two $p$ columns test those scores before and after the 32-way correction. Direct scores use profile distances before clustering. The last column reclusters only the 27 models and falls outside the correction.}
+
+\topic{The eight LM features carry most of the distance}
+Why can eight statistics outweigh hundreds of features? The scaling rule balances variation across passages, while the tree compares averages. An embedding coordinate can vary considerably across passages but have a similar mean for every model. A smaller, consistent difference between sources can survive averaging.
+
+For concatenated profiles the squared Euclidean distances add. This makes it possible to recover the LM contribution for each machine pair by subtracting the two other squared distances from the total.
+\[
+ d_{\mathrm{LM}}^2=d_{\mathrm{combined}}^2-d_{\mathrm{semantic}}^2-d_{\mathrm{style}}^2\,.
+\]
+\par\nointerlineskip
+\vbox{\input{figures/lm-share}}
+\reportcaption{figure}{Number of model pairs by the LM share of their squared distance. Rust bars mark pairs where LM features contribute more than half (324 of 351). Each pair counts once, irrespective of its distance.}
+
+Pooling squared distances instead gives the most distant pairs greater weight. The LM share reaches \textbf{91.28\%}, against 6.92\% for style and 1.80\% for embeddings. The LM-only tree scores $\rho = 0.123$, close to the combined score. This fits an explanation based on scale, although similar scores alone could arise from different trees.
+
+\topic{What changes when weights reflect source differences?}
+A post hoc check in the notebook divides each block's squared distances by their sum over the 351 machine pairs, adds the three terms and takes a square root. With the same leaves and linkage, agreement rises from \textbf{0.130 to 0.386}. This check falls outside the selection correction. The revised score still falls short of embeddings alone (0.585), so equal contributions offer no guarantee of a better representation.
+
+\lead{Local agreement can survive a poor tree.} Before clustering, the combined distances correlate weakly with the taxonomy (Mantel $\rho = 0.211$, unadjusted $p = 0.015$). Among the 25 models with a relative in the panel, 16 (64\%) have a same-family nearest neighbour, compared with about 20\% expected if each chose uniformly among the other 27 sources. A single merge assigns one height to many pairs, so a tree can obscure such local distinctions. Neither check is covered by the correction.
+
+\chaptertitle{How robust is the resemblance?}
+\topic{Equal length and different linkage rules}
+Even after the cap, mean length ranges from 30.0 to 55.9 words for T5 models and from 93.1 to 96.6 for LLaMA. Cutting every retained text to 20 words tests whether the difference in available length is essential. It leaves intact the selection of prompts that yielded enough words in the first place.
+
+\par\vspace{7.5bp}\nointerlineskip
+\vbox{\input{figures/sensitivity}}\vspace{1.8bp}
+\reportcaption{figure}{Spearman $\rho$ for all 32 trees with the human reference. Dark cells exceed 0.297, the estimated 95th percentile of the maximum score under shared relabellings. The combined tree at the left of the first row is the primary analysis.}
+
+All 16 embedding and style scores clear the threshold, one narrowly (0.300). The combined representation clears it only with single linkage at both lengths. Single linkage can join two groups through one close pair, whereas average linkage requires closeness across groups. These choices test different aspects of resemblance. The 16 scores reuse the same passages and cannot count as independent replications.
+
+\topic{Does one unusual group drive the result?}
+The taxonomy places humans equally far from every model. Omitting the human leaf raises semantic agreement to 0.585 and stylistic agreement to 0.411. The comparison changes both the tree and the reference ranks, so the increase cannot be interpreted as a gain in accuracy.
+
+T5 is the only encoder--decoder family in this coding. Its 21 internal pairs average 0.147 in semantic distance, slightly \emph{more} than the 0.144 across 140 T5--decoder pairs. Yet among the 20 decoders alone, semantic and style trees still reach 0.504 and 0.569. The association therefore extends beyond the architecture split, even though its strength varies by family. Both subset analyses are exploratory.
+
+\par\vspace{6bp}\nointerlineskip
+\vbox{\input{tables/decoders}}
+\reportcaption{table}{Mean Euclidean profile distances among decoders at the 100-word cap. Same-family pairs are closer on average in every column. The 190 pairs share models, so the contrasts are descriptive.}
+
+\topic{Can other methods recover the same pattern?}
+\lead{One passage at a time.} For Gaussian mixtures on 20 principal components of the combined vectors, the Bayesian information criterion selects ten components. Assignments share more normalised mutual information with domain (0.374) than with family (0.031, including humans). After human centring, the criterion selects eight components, matching the label count, yet domain still leads (0.215 versus 0.042). Matching the number of groups is a poor test of their identity.
+
+\lead{One vocabulary profile per source.} Non-negative matrix factorisation uses weighted, domain-averaged frequencies of words and punctuation found in at least eight domains. A stability criterion selects six factors from ranks 3 to 10. Average linkage on cosine distances between their loadings yields $\rho = 0.494$. This lexical result lies outside the selection correction. Because the features and distance also change, this comparison cannot isolate the effect of aggregation.
+
+\chaptertitle{What family resemblance can establish}
+\topic{A stable branch can cross family boundaries}
+A positive rank correlation means that pairs ranked closer in the taxonomy tend to merge earlier. Exact recovery asks more. Of five families with multiple models, only LLaMA forms an exclusive branch in the semantic tree. None does in the style tree. Both statements concern average linkage at the 100-word cap.
+
+In 200 bootstrap samples, the style tree always groups the nine OPT models with BLOOM, GPT-J and GPT-NeoX in one branch. Resampling passages within source and domain measures how consistently that grouping recurs under fixed scaling and centring. Its persistence makes the mismatch with the taxonomy especially informative. Collecting more passages under the same conditions might simply reproduce it.
+
+\topic{Why a tree cannot identify an ancestor}
+Consider OPT-IML-30B, an instruction-tuned OPT model~\sourcecite{opt}. Of the eight other OPT releases in this panel, the size-matched OPT-30B ranks fourth by proximity in both embeddings and style. The closest stylistic neighbour of OPT-IML-30B in the entire panel is GPT-J-6B. Even a known training relationship need not produce the closest outputs.
+
+The taxonomy combines release groups with architecture classes. Distinct training runs can share a family label. Shared corpora, decoding settings or tuning could produce similar writing, and the encoders themselves may privilege some differences. A symmetric distance cannot determine which model came first or which weights were reused.
+
+\topic{How to test a stronger claim}
+Several models can continue the same prompt. Resampling texts separately breaks that dependence and can overstate precision. Random validation folds can likewise share prompts. Unequal domain coverage and the special human reference also weaken the exchangeability assumption. The same benchmark informed analysis choices and evaluation.
+
+I would fix the taxonomy and weights on a development set. On fresh prompts, how often is a tuned model closer to its documented parent than to size-matched alternatives? Splitting and resampling whole prompts across models and refitting preprocessing would preserve the dependence the current analysis misses.
+
+\lead{Conclusion.} Family resemblance is visible in semantic and stylistic averages. The failed combined tree shows why scaling must be checked at the level being compared. Similarity between source averages can describe writing behaviour but cannot establish a training history.
+
+{\sizebp{10.4}{11.85}\lead{Reproducibility.} A full rerun of the original pipeline on macOS reproduced all eight archived JSON files byte for byte. The notebook reads these files by default. Its revised pipeline fits character TF-IDF within training folds and applies the same token limit to training and perturbed texts. The effect of these changes on classification remains unmeasured.\par}
+
+\bibliographystyle{report}
+\bibliography{references}
+
+\rulednote{teal}{10}{11.4}{\lead{AI disclosure.} The student set the topic, data constraints and report format. Claude (Anthropic) proposed methods, wrote and ran code, and drafted the interpretation, text and references. Claude and Codex (OpenAI) audited results, revised preprocessing and restructured the notebook. Codex rewrote this report.}
+\label{endofreport}
+\end{document}

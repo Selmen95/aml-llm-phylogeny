@@ -1,0 +1,29 @@
+% Each column is one ten-percentage-point bin. Height is 0.54 bp per pair.
+\begingroup
+\sffamily\sizebp{9.4}{11}\color{slate}
+\definecolor{lowbar}{HTML}{8096A7}
+\definecolor{highbar}{HTML}{BB5B31}
+\newlength{\binwidth}
+\setlength{\binwidth}{\dimexpr(\linewidth-13.5bp)/10}
+\newcommand{\histbin}[2]{%
+  \ifnum#1<50 \def\barfill{lowbar}\def\labelink{slate}%
+  \else \def\barfill{highbar}\def\labelink{rust}\fi
+  \vbox{\offinterlineskip
+    \hbox to \binwidth{\hfil\textcolor{\labelink}{\textbf{#2}}\hfil}%
+    \vskip12.4bp
+    \hbox{\color{\barfill}\rule{\binwidth}{\dimexpr0.54bp*#2}}%
+  }%
+}
+\hbox to \linewidth{%
+  \histbin{0}{2}\hfil\histbin{10}{3}\hfil\histbin{20}{3}\hfil
+  \histbin{30}{13}\hfil\histbin{40}{6}\hfil\histbin{50}{9}\hfil
+  \histbin{60}{16}\hfil\histbin{70}{44}\hfil\histbin{80}{107}\hfil\histbin{90}{148}%
+}
+\vskip9bp\hrule height 0.6bp\vskip13bp
+\newcommand{\binlabel}[1]{\makebox[\binwidth]{#1--\the\numexpr#1+10\relax\%}}
+\hbox to \linewidth{%
+  \binlabel{0}\hfil\binlabel{10}\hfil\binlabel{20}\hfil\binlabel{30}\hfil
+  \binlabel{40}\hfil\binlabel{50}\hfil\binlabel{60}\hfil\binlabel{70}\hfil
+  \binlabel{80}\hfil\binlabel{90}%
+}
+\endgroup

@@ -1,0 +1,17 @@
+% Tree and direct scores, with and without the human reference.
+\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\parskip}{0pt}
+\sffamily\sizebp{10}{14.6}\color{ink}\setlength{\tabcolsep}{6bp}
+\newcommand{\headingcell}[1]{\textcolor{white}{\bfseries\boldmath #1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{\dimexpr#1\linewidth-12bp}}
+\noindent\begin{tabular}{p{\dimexpr0.21667\linewidth-12bp}R{0.11667}R{0.14166}R{0.15833}R{0.16667}R{0.2}}
+\rowcolor{ink}
+\headingcell{Features} & \headingcell{Tree $\rho$} & \headingcell{Raw $p$} &
+\headingcell{Adj. $p$} & \headingcell{Direct $\rho$} & \headingcell{LLM-only $\rho$} \\
+\rowcolor{warm}
+\textbf{Combined}   & 0.128 & 0.0985 & 0.4228 & 0.211 & 0.130 \\
+\textbf{Embeddings} & 0.454 & 0.0005 & 0.0015 & 0.454 & 0.585 \\
+\rowcolor{cool}
+\textbf{Stylometry} & 0.339 & 0.0005 & 0.0230 & 0.284 & 0.411 \\
+\end{tabular}\par
+\color{light}\hrule height 0.6bp
+\endgroup

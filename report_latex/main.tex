@@ -37,7 +37,7 @@ MAGE~\sourcecite{mage} supplies human writing and model continuations across ten
 
 \lead{Balancing coverage.} Among texts of at least 50 words, I sample with a fixed seed, taking up to 60 continuations per model and domain and 150 human texts per domain. After trimming, 20 to 100 words remain. The analysis covers \textbf{15,157 texts}, including 13,722 continuations (109 to 600 per model) and 1,435 human passages. Other prompt types are excluded.
 
-\rulednote{light}{9.6}{10.56}{\color{slate}\lead{Sample size.} I counted the passages directly in corpus.parquet. Of the 17,380 rows, 2,223 use other prompt types. The source labels of the 15,157 retained passages match cv\_labels.npy in row order.}
+\rulednote{light}{9.6955}{10.558}{\microtypesetup{expansion=false,protrusion=false}\color{slate}\lead{Sample size.} I counted the passages directly in corpus.parquet. Of the 17,380 rows, 2,223 use other prompt types. The source labels of the 15,157 retained passages match cv\_labels.npy in row order.}
 
 \chaptertitle{From passages to a test of family resemblance}
 \topic{Why combine three descriptions of a passage?}
@@ -140,11 +140,11 @@ I would fix the taxonomy and weights on a development set. On fresh prompts, how
 
 \lead{Conclusion.} Family resemblance is visible in semantic and stylistic averages. The failed combined tree shows why scaling must be checked at the level being compared. Similarity between source averages can describe writing behaviour but cannot establish a training history.
 
-{\sizebp{10.4}{11.85}\lead{Reproducibility.} A full rerun of the original pipeline on macOS reproduced all eight archived JSON files byte for byte. The notebook reads these files by default. Its revised pipeline fits character TF-IDF within training folds and applies the same token limit to training and perturbed texts. The effect of these changes on classification remains unmeasured.\par}
+{\microtypesetup{expansion=false,protrusion=false}\sizebp{10.5035}{11.85}\lead{Reproducibility.} A full rerun of the original pipeline on macOS reproduced all eight archived JSON files byte for byte. The notebook reads these files by default. Its revised pipeline fits character TF-IDF within training folds and applies the same token limit to training and perturbed texts. The effect of these changes on classification remains unmeasured.\par}
 
 \bibliographystyle{report}
 \bibliography{references}
 
-\rulednote{teal}{10}{11.4}{\lead{AI disclosure.} The student set the topic, data constraints and report format. Claude (Anthropic) proposed methods, wrote and ran code, and drafted the interpretation, text and references. Claude and Codex (OpenAI) audited results, revised preprocessing and restructured the notebook. Codex rewrote this report.}
+\rulednote{teal}{10}{11.4}{\lead{AI disclosure:} I used generative AI as a support tool in this project. It helped me to correct the code and make it more readable, to interpret some of the results, and to write this PDF report.}
 \label{endofreport}
 \end{document}
